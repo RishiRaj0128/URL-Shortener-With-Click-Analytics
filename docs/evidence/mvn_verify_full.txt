@@ -34,22 +34,22 @@ WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.urlshortener.anomaly.ClickFeatureExtractorTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in com.urlshortener.anomaly.ClickFeatureExtractorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in com.urlshortener.anomaly.ClickFeatureExtractorTest
 [INFO] Running com.urlshortener.anomaly.ExplainableAnomalyClassifierTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.122 s -- in com.urlshortener.anomaly.ExplainableAnomalyClassifierTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in com.urlshortener.anomaly.ExplainableAnomalyClassifierTest
 [INFO] Running com.urlshortener.controller.ChaosControllerTest
-14:49:58.275 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
-14:49:58.281 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected artificial Redis latency of 500ms for 10s
-14:49:58.306 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected simulated Redis outage for 10s
-14:49:58.307 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Consumer paused state set to: true
-14:49:58.308 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
-14:49:58.315 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
-14:49:58.315 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected simulated Redis outage for 10s
-14:49:58.321 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
-14:49:58.322 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected artificial Redis latency of 600ms for 10s
-14:49:58.328 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
-14:49:58.329 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Consumer paused state set to: true
-14:49:58.330 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Consumer paused state set to: false
+18:19:19.322 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
+18:19:19.328 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected artificial Redis latency of 500ms for 10s
+18:19:19.360 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected simulated Redis outage for 10s
+18:19:19.362 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Consumer paused state set to: true
+18:19:19.362 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
+18:19:19.368 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
+18:19:19.369 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected simulated Redis outage for 10s
+18:19:19.372 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
+18:19:19.372 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Injected artificial Redis latency of 600ms for 10s
+18:19:19.376 [main] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] All active chaos faults have been reset.
+18:19:19.377 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Consumer paused state set to: true
+18:19:19.377 [main] WARN com.urlshortener.resilience.ChaosState -- [CHAOS] Consumer paused state set to: false
 [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in com.urlshortener.controller.ChaosControllerTest
 [INFO] Running com.urlshortener.controller.RedirectNonBlockingGeolocationTest
 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
@@ -58,39 +58,53 @@ WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicA
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
 Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.669 s -- in com.urlshortener.controller.RedirectNonBlockingGeolocationTest
-14:50:00.518 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
-14:50:01.109 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
-14:50:01.110 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
-14:50:01.159 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.825 s -- in com.urlshortener.controller.RedirectNonBlockingGeolocationTest
+18:19:21.279 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+18:19:21.751 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+18:19:23.079 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+18:19:23.083 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+18:19:23.160 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
   Server Version: 29.8.0
   API Version: 1.56
   Operating System: Docker Desktop
   Total Memory: 4919 MB
-14:50:01.186 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
-14:50:01.189 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
-14:50:02.164 [main] INFO tc.testcontainers/ryuk:0.6.0 -- Creating container for image: testcontainers/ryuk:0.6.0
-14:50:02.745 [main] INFO tc.testcontainers/ryuk:0.6.0 -- Container testcontainers/ryuk:0.6.0 is starting: 1bf289f979b615a308ab1e0aa0a7668920eeeab635bcaf63f2b40923fd90ee51
-14:50:03.606 [main] INFO tc.testcontainers/ryuk:0.6.0 -- Container testcontainers/ryuk:0.6.0 started in PT1.4410528S
-14:50:03.652 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
-14:50:03.652 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
-14:50:03.653 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+18:19:23.191 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+18:19:23.197 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+18:19:24.558 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling docker image: testcontainers/ryuk:0.12.0. Please be patient; this may take some time but only needs to be done once.
+18:19:27.946 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Starting to pull image
+18:19:27.977 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+18:19:29.333 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis latency fault expired.
+18:19:29.362 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis outage fault expired.
+18:19:29.369 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis outage fault expired.
+18:19:29.373 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis latency fault expired.
+18:19:29.864 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  2 pending,  1 downloaded,  0 extracted, (3 MB/? MB)
+18:19:30.275 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  1 pending,  2 downloaded,  0 extracted, (5 MB/? MB)
+18:19:30.762 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  3 downloaded,  0 extracted, (9 MB/10 MB)
+18:19:30.870 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  3 downloaded,  1 extracted, (9 MB/10 MB)
+18:19:31.265 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  3 downloaded,  2 extracted, (9 MB/10 MB)
+18:19:31.398 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pulling image layers:  0 pending,  3 downloaded,  3 extracted, (9 MB/10 MB)
+18:19:31.405 [docker-java-stream--1936057036] INFO tc.testcontainers/ryuk:0.12.0 -- Pull complete. 3 layers, pulled in 3s (downloaded 9 MB at 3 MB/s)
+18:19:31.405 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Image testcontainers/ryuk:0.12.0 pull took PT6.8463077S
+18:19:31.501 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+18:19:31.984 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 38bdac343b3edc0010d46148c1e0488d54526ae37cd01a303b57f17a696d0ea7
+18:19:33.541 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT2.0401742S
+18:19:33.567 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+18:19:33.567 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+18:19:33.568 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
 [INFO] Running com.urlshortener.integration.ClusterIntegrationTest
-14:50:03.670 [main] INFO tc.redis:7-alpine -- Creating container for image: redis:7-alpine
-14:50:03.964 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine is starting: e036a82f5ae8093ae933dba8109f4b721c7be471a0bc8f71c939100f4ad39538
-14:50:04.719 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine started in PT1.0489651S
-14:50:04.721 [main] INFO tc.postgres:15-alpine -- Creating container for image: postgres:15-alpine
-14:50:05.068 [main] INFO tc.postgres:15-alpine -- Container postgres:15-alpine is starting: 1aaac729c2a445fcdd30fa6713fb0eff53d679762e403c40f28c1d2c9f569eb7
-14:50:08.288 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis latency fault expired.
-14:50:08.309 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis outage fault expired.
-14:50:08.317 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis outage fault expired.
-14:50:08.326 [chaos-expiration-daemon] INFO com.urlshortener.resilience.ChaosState -- [CHAOS] Redis latency fault expired.
-14:50:08.982 [main] INFO tc.postgres:15-alpine -- Container postgres:15-alpine started in PT4.2610969S
-14:50:08.983 [main] INFO tc.postgres:15-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:44911/urlshortener_test?loggerLevel=OFF)
-14:50:09.228 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.urlshortener.integration.ClusterIntegrationTest]: ClusterIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-14:50:09.521 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.ClusterIntegrationTest
-14:50:09.659 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.urlshortener.integration.ClusterIntegrationTest]: ClusterIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-14:50:09.662 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.ClusterIntegrationTest
+18:19:33.580 [main] INFO tc.redis:7-alpine -- Creating container for image: redis:7-alpine
+18:19:33.818 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine is starting: 228f0a20d16d41971a60c03f09fa47f288ac15a9861653c4531c8cc98d9db7b9
+18:19:34.996 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine started in PT1.4156111S
+18:19:34.997 [main] INFO tc.postgres:15-alpine -- Creating container for image: postgres:15-alpine
+18:19:35.245 [main] INFO tc.postgres:15-alpine -- Container postgres:15-alpine is starting: b8f3de2280f5f7dc8210613cbe55a5fbc490b23c761fbed0c4757c2b714ed59d
+18:19:41.334 [main] INFO tc.postgres:15-alpine -- Container postgres:15-alpine started in PT6.3372992S
+18:19:41.336 [main] INFO tc.postgres:15-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:46131/urlshortener_test?loggerLevel=OFF)
+18:19:41.574 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.urlshortener.integration.ClusterIntegrationTest]: ClusterIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:19:41.840 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.ClusterIntegrationTest
+18:19:42.006 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.urlshortener.integration.ClusterIntegrationTest]: ClusterIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:19:42.009 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.ClusterIntegrationTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -101,7 +115,7 @@ Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot lo
 
  :: Spring Boot ::                (v4.1.0)
 
-2026-12-30 14:50:10 [system] - 
+2026-12-30 18:19:42 [system] - 
 
 Found multiple occurrences of org.json.JSONObject on the class path:
 
@@ -110,32 +124,32 @@ Found multiple occurrences of org.json.JSONObject on the class path:
 
 You may wish to exclude one of them to ensure predictable runtime behavior
 
-2026-12-30 14:50:10 [system] - Starting ClusterIntegrationTest using Java 25 with PID 24712 (started by Rishi Raj in D:\URL Shortener with Click Analytics\backend)
-2026-12-30 14:50:10 [system] - Running with Spring Boot v4.1.0, Spring v7.0.8
-2026-12-30 14:50:10 [system] - No active profile set, falling back to 1 default profile: "default"
-2026-12-30 14:50:11 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-12-30 14:50:11 [system] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-30 14:50:12 [system] - Finished Spring Data repository scanning in 213 ms. Found 8 JPA repository interfaces.
-2026-12-30 14:50:12 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-12-30 14:50:12 [system] - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickAnomalyLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickEventDedupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRollupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.DeadLetterEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ProcessedEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UrlRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:12 [system] - Finished Spring Data repository scanning in 14 ms. Found 0 Redis repository interfaces.
-2026-12-30 14:50:13 [system] - HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-30 14:50:13 [system] - HHH000001: Hibernate ORM core version 7.4.1.Final
-2026-12-30 14:50:13 [system] - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-30 14:50:13 [system] - HikariPool-1 - Starting...
-2026-12-30 14:50:13 [system] - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@77107573
-2026-12-30 14:50:13 [system] - HikariPool-1 - Start completed.
-2026-12-30 14:50:13 [system] - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-30 14:50:13 [system] - HHH10001005: Database info:
-	Database JDBC URL [jdbc:postgresql://localhost:44911/urlshortener_test?loggerLevel=OFF]
+2026-12-30 18:19:42 [system] - Starting ClusterIntegrationTest using Java 25 with PID 21344 (started by Rishi Raj in D:\URL Shortener with Click Analytics\backend)
+2026-12-30 18:19:42 [system] - Running with Spring Boot v4.1.0, Spring v7.0.8
+2026-12-30 18:19:42 [system] - No active profile set, falling back to 1 default profile: "default"
+2026-12-30 18:19:44 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30 18:19:44 [system] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30 18:19:44 [system] - Finished Spring Data repository scanning in 225 ms. Found 8 JPA repository interfaces.
+2026-12-30 18:19:44 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30 18:19:44 [system] - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickAnomalyLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickEventDedupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRollupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.DeadLetterEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ProcessedEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UrlRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:44 [system] - Finished Spring Data repository scanning in 14 ms. Found 0 Redis repository interfaces.
+2026-12-30 18:19:45 [system] - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30 18:19:45 [system] - HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-12-30 18:19:46 [system] - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30 18:19:46 [system] - HikariPool-1 - Starting...
+2026-12-30 18:19:46 [system] - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@14b3976
+2026-12-30 18:19:46 [system] - HikariPool-1 - Start completed.
+2026-12-30 18:19:46 [system] - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-30 18:19:46 [system] - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:46131/urlshortener_test?loggerLevel=OFF]
 	Database driver: PostgreSQL JDBC Driver
 	Database dialect: PostgreSQLDialect
 	Database version: 15.19
@@ -146,82 +160,40 @@ You may wish to exclude one of them to ensure predictable runtime behavior
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-30 14:50:15 [system] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-30 14:50:15 [system] - HHH100501: Automatic JDBC statement batching enabled (maximum batch size 20)
-2026-12-30 14:50:15 [system] - HHH000247: ErrorCode: 0, SQLState: 00000
-2026-12-30 14:50:15 [system] - constraint "uq_rollup_code_window" of relation "click_rollups" does not exist, skipping
-2026-12-30 14:50:15 [system] - HHH000247: ErrorCode: 0, SQLState: 00000
-2026-12-30 14:50:15 [system] - constraint "idx_urls_short_code" of relation "urls" does not exist, skipping
-2026-12-30 14:50:15 [system] - HHH000247: ErrorCode: 0, SQLState: 00000
-2026-12-30 14:50:15 [system] - constraint "idx_users_email" of relation "users" does not exist, skipping
-2026-12-30 14:50:15 [system] - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-30 14:50:15 [system] - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-12-30 14:50:17 [system] - Seeded benchmark URL: bench_warm_1 -> https://juspay.in/products
-2026-12-30 14:50:17 [system] - Seeded benchmark URL: bench_warm_2 -> https://juspay.in/hyper-sdk
-2026-12-30 14:50:17 [system] - Seeded benchmark URL: bench_warm_3 -> https://juspay.in/developer
-2026-12-30 14:50:17 [system] - Seeded benchmark URL: bench_cb_probe -> https://juspay.in/resilience
-2026-12-30 14:50:19 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
-2026-12-30 14:50:19 [system] - Initialized consumer group 'clicks:consumer-group' on stream 'clicks:stream' with MKSTREAM
-2026-12-30 14:50:19 [system] - RedisStreamClickConsumer started for group 'clicks:consumer-group', consumer 'worker-1'
-2026-12-30 14:50:20 [system] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
-2026-12-30 14:50:21 [system] - Exposing 3 endpoints beneath base path '/actuator'
-2026-12-30 14:50:21 [system] - Started ClusterIntegrationTest in 11.86 seconds (process running for 25.118)
-2026-12-30 14:50:21 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:21 [system] - Initializing Servlet ''
-2026-12-30 14:50:21 [system] - Completed initialization in 2 ms
-2026-12-30 14:50:23 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:23 [system] - Initializing Servlet ''
-2026-12-30 14:50:23 [system] - Completed initialization in 1 ms
-2026-12-30 14:50:23 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:23 [system] - Initializing Servlet ''
-2026-12-30 14:50:23 [system] - Completed initialization in 0 ms
-2026-12-30 14:50:24 [system] - Type implements CloseableResource but not AutoCloseable: org.testcontainers.junit.jupiter.TestcontainersExtension$StoreAdapter
-2026-12-30 14:50:24 [system] - Reconnecting, last destination was localhost/127.0.0.1:46185
-2026-12-30 14:50:24 [system] - Reconnecting, last destination was localhost/127.0.0.1:46185
-2026-12-30 14:50:24 [system] - Reconnecting, last destination was localhost/127.0.0.1:46185
-2026-12-30 14:50:24 [system] - Cannot reconnect to [localhost/<unresolved>:46185]: Connection reset
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:399)
-	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:431)
-	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:489)
-	at io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.setBytes(AdaptivePoolingAllocator.java:2018)
-	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1139)
-	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:350)
-	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:161)
-	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
-	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
-	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
-	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
-	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
-	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
-	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
-	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
-	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
-	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
-	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-2026-12-30 14:50:24 [system] - Cannot reconnect to [localhost/<unresolved>:46185]: Connection reset
-java.net.SocketException: Connection reset
-	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:399)
-	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:431)
-	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:489)
-	at io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.setBytes(AdaptivePoolingAllocator.java:2018)
-	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1139)
-	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:350)
-	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:161)
-	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
-	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
-	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
-	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
-	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
-	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
-	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
-	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
-	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
-	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
-	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
-	at java.base/java.lang.Thread.run(Thread.java:1474)
-2026-12-30 14:50:24 [system] - Cannot reconnect to [localhost/<unresolved>:46185]: An established connection was aborted by the software in your host machine
+2026-12-30 18:19:48 [system] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30 18:19:48 [system] - HHH100501: Automatic JDBC statement batching enabled (maximum batch size 20)
+2026-12-30 18:19:48 [system] - HHH000247: ErrorCode: 0, SQLState: 00000
+2026-12-30 18:19:48 [system] - constraint "uq_rollup_code_window" of relation "click_rollups" does not exist, skipping
+2026-12-30 18:19:48 [system] - HHH000247: ErrorCode: 0, SQLState: 00000
+2026-12-30 18:19:48 [system] - constraint "idx_urls_short_code" of relation "urls" does not exist, skipping
+2026-12-30 18:19:48 [system] - HHH000247: ErrorCode: 0, SQLState: 00000
+2026-12-30 18:19:48 [system] - constraint "idx_users_email" of relation "users" does not exist, skipping
+2026-12-30 18:19:48 [system] - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30 18:19:48 [system] - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-30 18:19:49 [system] - Seeded benchmark URL: bench_warm_1 -> https://juspay.in/products
+2026-12-30 18:19:49 [system] - Seeded benchmark URL: bench_warm_2 -> https://juspay.in/hyper-sdk
+2026-12-30 18:19:49 [system] - Seeded benchmark URL: bench_warm_3 -> https://juspay.in/developer
+2026-12-30 18:19:49 [system] - Seeded benchmark URL: bench_cb_probe -> https://juspay.in/resilience
+2026-12-30 18:19:52 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
+2026-12-30 18:19:52 [system] - Initialized consumer group 'clicks:consumer-group' on stream 'clicks:stream' with MKSTREAM
+2026-12-30 18:19:52 [system] - RedisStreamClickConsumer started for group 'clicks:consumer-group', consumer 'worker-1'
+2026-12-30 18:19:53 [system] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-30 18:19:54 [system] - Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30 18:19:54 [system] - Started ClusterIntegrationTest in 12.554 seconds (process running for 36.859)
+2026-12-30 18:19:54 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:19:54 [system] - Initializing Servlet ''
+2026-12-30 18:19:54 [system] - Completed initialization in 2 ms
+2026-12-30 18:19:56 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:19:56 [system] - Initializing Servlet ''
+2026-12-30 18:19:56 [system] - Completed initialization in 2 ms
+2026-12-30 18:19:56 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:19:56 [system] - Initializing Servlet ''
+2026-12-30 18:19:56 [system] - Completed initialization in 0 ms
+2026-12-30 18:19:57 [system] - Type implements CloseableResource but not AutoCloseable: org.testcontainers.junit.jupiter.TestcontainersExtension$StoreAdapter
+2026-12-30 18:19:58 [system] - Reconnecting, last destination was localhost/127.0.0.1:44949
+2026-12-30 18:19:58 [system] - Reconnecting, last destination was localhost/127.0.0.1:44949
+2026-12-30 18:19:58 [system] - Reconnecting, last destination was localhost/127.0.0.1:44949
+2026-12-30 18:19:58 [system] - Cannot reconnect to [localhost/<unresolved>:44949]: An established connection was aborted by the software in your host machine
 java.io.IOException: An established connection was aborted by the software in your host machine
 	at java.base/sun.nio.ch.SocketDispatcher.read0(Native Method)
 	at java.base/sun.nio.ch.SocketDispatcher.read(SocketDispatcher.java:47)
@@ -246,46 +218,85 @@ java.io.IOException: An established connection was aborted by the software in yo
 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.70 s -- in com.urlshortener.integration.ClusterIntegrationTest
+2026-12-30 18:19:58 [system] - Cannot reconnect to [localhost/<unresolved>:44949]: Connection reset
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.SocketChannelImpl.throwConnectionReset(SocketChannelImpl.java:399)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:431)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:489)
+	at io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.setBytes(AdaptivePoolingAllocator.java:2018)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1139)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:350)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:161)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-12-30 18:19:58 [system] - Cannot reconnect to [localhost/<unresolved>:44949]: Connection closed prematurely
+io.lettuce.core.RedisConnectionException: Connection closed prematurely
+	at io.lettuce.core.protocol.RedisHandshakeHandler.channelInactive(RedisHandshakeHandler.java:76)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:251)
+	at io.netty.channel.ChannelInboundHandlerAdapter.channelInactive(ChannelInboundHandlerAdapter.java:81)
+	at io.lettuce.core.ChannelGroupListener.channelInactive(ChannelGroupListener.java:54)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelInactive(AbstractChannelHandlerContext.java:251)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelInactive(DefaultChannelPipeline.java:1424)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelInactive(DefaultChannelPipeline.java:876)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe$6.run(AbstractChannel.java:676)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:535)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:201)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.32 s -- in com.urlshortener.integration.ClusterIntegrationTest
 [INFO] Running com.urlshortener.integration.FailureSimulationTest
 
 === REDIRECT BENCHMARK RESULTS (CACHE IN PLAY) ===
 Total Requests: 50,000
-Throughput:     4,315,740 req/sec
+Throughput:     4,980,278 req/sec
 p50 Latency:    0.100 us (0.0001 ms)
-p95 Latency:    0.200 us (0.0002 ms)
+p95 Latency:    0.100 us (0.0001 ms)
 p99 Latency:    0.200 us (0.0002 ms)
 =================================================
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 6 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 7 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 8 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 9 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 10 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 11 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 12 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 13 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 14 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 15 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 16 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 17 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 18 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 19 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 20 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 21 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 22 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 23 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 24 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 25 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 26 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 27 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 28 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 29 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-2026-12-30 14:50:25 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 30 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.647 s -- in com.urlshortener.integration.FailureSimulationTest
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 6 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 7 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 8 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 9 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 10 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 11 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 12 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 13 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 14 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 15 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 16 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 17 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 18 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 19 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 20 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 21 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 22 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 23 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 24 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 25 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 26 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 27 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 28 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 29 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+2026-12-30 18:19:59 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode targetedFlashSale - Velocity breach: 30 requests in 5s window (threshold: 5) from IP hash a6e215437a5a3a7603d8dd1051e7eb190b4bbe5d935bdb8648003b57b63c2ed6
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.372 s -- in com.urlshortener.integration.FailureSimulationTest
 [INFO] Running com.urlshortener.integration.UrlShortenerIntegrationTest
-2026-12-30 14:50:26 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.UrlShortenerIntegrationTest
-2026-12-30 14:50:26 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.UrlShortenerIntegrationTest
-2026-12-30 14:50:26 [system] - Redis stream poll warning #1 (backing off 200ms): Unknown redis exception (Cause: get)
+2026-12-30 18:19:59 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.UrlShortenerIntegrationTest
+2026-12-30 18:19:59 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.integration.UrlShortenerIntegrationTest
+2026-12-30 18:19:59 [system] - Redis stream poll warning #1 (backing off 200ms): Unknown redis exception (Cause: get)
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -296,7 +307,7 @@ p99 Latency:    0.200 us (0.0002 ms)
 
  :: Spring Boot ::                (v4.1.0)
 
-2026-12-30 14:50:26 [system] - 
+2026-12-30 18:19:59 [system] - 
 
 Found multiple occurrences of org.json.JSONObject on the class path:
 
@@ -305,32 +316,32 @@ Found multiple occurrences of org.json.JSONObject on the class path:
 
 You may wish to exclude one of them to ensure predictable runtime behavior
 
-2026-12-30 14:50:26 [system] - Starting UrlShortenerIntegrationTest using Java 25 with PID 24712 (started by Rishi Raj in D:\URL Shortener with Click Analytics\backend)
-2026-12-30 14:50:26 [system] - Running with Spring Boot v4.1.0, Spring v7.0.8
-2026-12-30 14:50:26 [system] - No active profile set, falling back to 1 default profile: "default"
-2026-12-30 14:50:26 [system] - Redis stream poll warning #2 (backing off 400ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
-2026-12-30 14:50:26 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-12-30 14:50:26 [system] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-30 14:50:26 [system] - Finished Spring Data repository scanning in 36 ms. Found 8 JPA repository interfaces.
-2026-12-30 14:50:26 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-12-30 14:50:26 [system] - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickAnomalyLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickEventDedupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRollupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.DeadLetterEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ProcessedEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UrlRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:26 [system] - Finished Spring Data repository scanning in 7 ms. Found 0 Redis repository interfaces.
-2026-12-30 14:50:26 [system] - Redis stream poll warning #3 (backing off 800ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
-2026-12-30 14:50:27 [system] - HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-30 14:50:27 [system] - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-30 14:50:27 [system] - HikariPool-2 - Starting...
-2026-12-30 14:50:27 [system] - HikariPool-2 - Added connection conn0: url=jdbc:h2:mem:urlshortener user=SA
-2026-12-30 14:50:27 [system] - HikariPool-2 - Start completed.
-2026-12-30 14:50:27 [system] - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-30 14:50:27 [system] - HHH10001005: Database info:
+2026-12-30 18:19:59 [system] - Starting UrlShortenerIntegrationTest using Java 25 with PID 21344 (started by Rishi Raj in D:\URL Shortener with Click Analytics\backend)
+2026-12-30 18:19:59 [system] - Running with Spring Boot v4.1.0, Spring v7.0.8
+2026-12-30 18:19:59 [system] - No active profile set, falling back to 1 default profile: "default"
+2026-12-30 18:19:59 [system] - Redis stream poll warning #2 (backing off 400ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
+2026-12-30 18:19:59 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30 18:19:59 [system] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30 18:19:59 [system] - Finished Spring Data repository scanning in 26 ms. Found 8 JPA repository interfaces.
+2026-12-30 18:19:59 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30 18:19:59 [system] - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickAnomalyLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickEventDedupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRollupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.DeadLetterEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ProcessedEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UrlRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:19:59 [system] - Finished Spring Data repository scanning in 8 ms. Found 0 Redis repository interfaces.
+2026-12-30 18:19:59 [system] - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30 18:19:59 [system] - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30 18:19:59 [system] - HikariPool-2 - Starting...
+2026-12-30 18:20:00 [system] - Redis stream poll warning #3 (backing off 800ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
+2026-12-30 18:20:00 [system] - HikariPool-2 - Added connection conn0: url=jdbc:h2:mem:urlshortener user=SA
+2026-12-30 18:20:00 [system] - HikariPool-2 - Start completed.
+2026-12-30 18:20:00 [system] - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-30 18:20:00 [system] - HHH10001005: Database info:
 	Database JDBC URL [jdbc:h2:mem:urlshortener]
 	Database driver: H2 JDBC Driver
 	Database dialect: H2Dialect
@@ -342,295 +353,296 @@ You may wish to exclude one of them to ensure predictable runtime behavior
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-30 14:50:27 [system] - Redis stream poll warning #4 (backing off 1600ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
-2026-12-30 14:50:27 [system] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-30 14:50:27 [system] - HHH100501: Automatic JDBC statement batching enabled (maximum batch size 20)
-2026-12-30 14:50:27 [system] - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-30 14:50:28 [system] - Seeded benchmark URL: bench_warm_1 -> https://juspay.in/products
-2026-12-30 14:50:28 [system] - Seeded benchmark URL: bench_warm_2 -> https://juspay.in/hyper-sdk
-2026-12-30 14:50:28 [system] - Seeded benchmark URL: bench_warm_3 -> https://juspay.in/developer
-2026-12-30 14:50:28 [system] - Seeded benchmark URL: bench_cb_probe -> https://juspay.in/resilience
-2026-12-30 14:50:28 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
-2026-12-30 14:50:28 [system] - ClickEventConsumer background pipeline started.
-2026-12-30 14:50:28 [system] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
-2026-12-30 14:50:28 [system] - Exposing 3 endpoints beneath base path '/actuator'
-2026-12-30 14:50:28 [system] - Started UrlShortenerIntegrationTest in 2.572 seconds (process running for 32.136)
-2026-12-30 14:50:28 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:28 [system] - Initializing Servlet ''
-2026-12-30 14:50:28 [system] - Completed initialization in 2 ms
-2026-12-30 14:50:29 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:29 [system] - Initializing Servlet ''
-2026-12-30 14:50:29 [system] - Completed initialization in 1 ms
-2026-12-30 14:50:29 [system] - Redis distributed rate limiter error, falling back to local Bucket4j: Unable to connect to Redis
-2026-12-30 14:50:29 [system] - Redis dedup check failed, falling back to database: Unable to connect to Redis
-2026-12-30 14:50:29 [system] - Redis stream poll warning #5 (backing off 3200ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
-2026-12-30 14:50:29 [system] - Redis velocity check failed, falling back to local deque: Unable to connect to Redis
-2026-12-30 14:50:29 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:29 [system] - Initializing Servlet ''
-2026-12-30 14:50:29 [system] - Completed initialization in 1 ms
-2026-12-30 14:50:30 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:30 [system] - Initializing Servlet ''
-2026-12-30 14:50:30 [system] - Completed initialization in 3 ms
-2026-12-30 14:50:30 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:30 [system] - Initializing Servlet ''
-2026-12-30 14:50:30 [system] - Completed initialization in 1 ms
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.931 s -- in com.urlshortener.integration.UrlShortenerIntegrationTest
+2026-12-30 18:20:00 [system] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30 18:20:00 [system] - HHH100501: Automatic JDBC statement batching enabled (maximum batch size 20)
+2026-12-30 18:20:00 [system] - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30 18:20:00 [system] - Seeded benchmark URL: bench_warm_1 -> https://juspay.in/products
+2026-12-30 18:20:00 [system] - Seeded benchmark URL: bench_warm_2 -> https://juspay.in/hyper-sdk
+2026-12-30 18:20:00 [system] - Seeded benchmark URL: bench_warm_3 -> https://juspay.in/developer
+2026-12-30 18:20:00 [system] - Seeded benchmark URL: bench_cb_probe -> https://juspay.in/resilience
+2026-12-30 18:20:01 [system] - Redis stream poll warning #4 (backing off 1600ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
+2026-12-30 18:20:01 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
+2026-12-30 18:20:01 [system] - ClickEventConsumer background pipeline started.
+2026-12-30 18:20:01 [system] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-30 18:20:01 [system] - Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30 18:20:01 [system] - Started UrlShortenerIntegrationTest in 2.217 seconds (process running for 43.733)
+2026-12-30 18:20:01 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:20:01 [system] - Initializing Servlet ''
+2026-12-30 18:20:01 [system] - Completed initialization in 1 ms
+2026-12-30 18:20:02 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:20:02 [system] - Initializing Servlet ''
+2026-12-30 18:20:02 [system] - Completed initialization in 1 ms
+2026-12-30 18:20:02 [system] - Redis stream poll warning #5 (backing off 3200ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
+2026-12-30 18:20:02 [system] - Redis distributed rate limiter error, falling back to local Bucket4j: Unable to connect to Redis
+2026-12-30 18:20:02 [system] - Redis dedup check failed, falling back to database: Unable to connect to Redis
+2026-12-30 18:20:02 [system] - Redis velocity check failed, falling back to local deque: Unable to connect to Redis
+2026-12-30 18:20:03 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:20:03 [system] - Initializing Servlet ''
+2026-12-30 18:20:03 [system] - Completed initialization in 1 ms
+2026-12-30 18:20:04 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:20:04 [system] - Initializing Servlet ''
+2026-12-30 18:20:04 [system] - Completed initialization in 2 ms
+2026-12-30 18:20:04 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:20:04 [system] - Initializing Servlet ''
+2026-12-30 18:20:04 [system] - Completed initialization in 1 ms
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.640 s -- in com.urlshortener.integration.UrlShortenerIntegrationTest
 [INFO] Running com.urlshortener.pipeline.ClickChannelOverflowTest
-2026-12-30 14:50:31 [system] - RedisStreamClickChannel buffer full! Dropped event publish.
-2026-12-30 14:50:31 [system] - InMemoryClickEventChannel queue full! Dropped event: e3
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.256 s -- in com.urlshortener.pipeline.ClickChannelOverflowTest
+2026-12-30 18:20:05 [system] - RedisStreamClickChannel buffer full! Dropped event publish.
+2026-12-30 18:20:05 [system] - InMemoryClickEventChannel queue full! Dropped event: e3
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in com.urlshortener.pipeline.ClickChannelOverflowTest
 [INFO] Running com.urlshortener.pipeline.ClickIngestionPipelineTest
-2026-12-30 14:50:31 [system] - Idempotency match: Duplicate event evt_dedup_unique_42 dropped.
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.131 s -- in com.urlshortener.pipeline.ClickIngestionPipelineTest
+2026-12-30 18:20:05 [system] - Idempotency match: Duplicate event evt_dedup_unique_42 dropped.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.125 s -- in com.urlshortener.pipeline.ClickIngestionPipelineTest
 [INFO] Running com.urlshortener.pipeline.DeadLetterQueueTest
-2026-12-30 14:50:31 [system] - [DLQ] Routing poisoned event to DLQ: eventId=poison_evt_999, shortCode=juspayPromo, retries=3, reason=JSON parse exception: unexpected token
-2026-12-30 14:50:31 [system] - [DLQ] Replay finished: 1 requeued, 0 failed, 1 total evaluated.
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.urlshortener.pipeline.DeadLetterQueueTest
+2026-12-30 18:20:05 [system] - [DLQ] Routing poisoned event to DLQ: eventId=poison_evt_999, shortCode=juspayPromo, retries=3, reason=JSON parse exception: unexpected token
+2026-12-30 18:20:05 [system] - [DLQ] Replay finished: 1 requeued, 0 failed, 1 total evaluated.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.119 s -- in com.urlshortener.pipeline.DeadLetterQueueTest
 [INFO] Running com.urlshortener.pipeline.RedisStreamDurabilityTest
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-100 (idle 90000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - SIMULATED CONSUMER CRASH mid-batch! Dropping thread before acknowledging record 1727670000000-10
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-10 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-11 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-12 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-13 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-14 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-15 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-16 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-17 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-18 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Recovering idle pending message 1727670000000-19 (idle 70000ms >= 60000ms)
-2026-12-30 14:50:31 [system] - Redis stream poll warning #1 (backing off 200ms): Simulated DB connection failure during transaction commit
-2026-12-30 14:50:32 [system] - Redis Dedup: Duplicate event evt_forced_redelivery_999 dropped.
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.712 s -- in com.urlshortener.pipeline.RedisStreamDurabilityTest
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-100 (idle 90000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - SIMULATED CONSUMER CRASH mid-batch! Dropping thread before acknowledging record 1727670000000-10
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-10 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-11 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-12 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-13 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-14 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-15 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-16 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-17 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-18 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Recovering idle pending message 1727670000000-19 (idle 70000ms >= 60000ms)
+2026-12-30 18:20:05 [system] - Redis stream poll warning #1 (backing off 200ms): Simulated DB connection failure during transaction commit
+2026-12-30 18:20:05 [system] - Redis Dedup: Duplicate event evt_forced_redelivery_999 dropped.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.628 s -- in com.urlshortener.pipeline.RedisStreamDurabilityTest
 [INFO] Running com.urlshortener.resilience.CacheWarmingListenerTest
-2026-12-30 14:50:32 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
-2026-12-30 14:50:32 [system] - [CIRCUIT BREAKER] redisCache state transitioned: State transition from CLOSED to OPEN
-2026-12-30 14:50:32 [system] - [CIRCUIT BREAKER] redisCache state transitioned: State transition from OPEN to HALF_OPEN
-2026-12-30 14:50:32 [system] - [CIRCUIT BREAKER] redisCache state transitioned: State transition from HALF_OPEN to CLOSED
-2026-12-30 14:50:32 [system] - [CACHE WARMER] Detected Redis circuit breaker recovery (HALF_OPEN -> CLOSED). Initiating proactive warming...
-2026-12-30 14:50:32 [system] - [CACHE WARMER] Proactive warming complete: pre-warmed 1 hot links into Redis.
-2026-12-30 14:50:32 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
-2026-12-30 14:50:32 [system] - [CACHE WARMER] Proactive warming complete: pre-warmed 2 hot links into Redis.
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.138 s -- in com.urlshortener.resilience.CacheWarmingListenerTest
+2026-12-30 18:20:06 [system] - Redis stream poll warning #6 (backing off 3200ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
+2026-12-30 18:20:06 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
+2026-12-30 18:20:06 [system] - [CIRCUIT BREAKER] redisCache state transitioned: State transition from CLOSED to OPEN
+2026-12-30 18:20:06 [system] - [CIRCUIT BREAKER] redisCache state transitioned: State transition from OPEN to HALF_OPEN
+2026-12-30 18:20:06 [system] - [CIRCUIT BREAKER] redisCache state transitioned: State transition from HALF_OPEN to CLOSED
+2026-12-30 18:20:06 [system] - [CACHE WARMER] Detected Redis circuit breaker recovery (HALF_OPEN -> CLOSED). Initiating proactive warming...
+2026-12-30 18:20:06 [system] - [CACHE WARMER] Proactive warming complete: pre-warmed 1 hot links into Redis.
+2026-12-30 18:20:06 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
+2026-12-30 18:20:06 [system] - [CACHE WARMER] Proactive warming complete: pre-warmed 2 hot links into Redis.
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.urlshortener.resilience.CacheWarmingListenerTest
 [INFO] Running com.urlshortener.resilience.CircuitBreakerAndRoutingTest
-2026-12-30 14:50:32 [system] - Routed path '/abc123' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' experienced probe degradation (failure count: 1). Traffic share decayed.
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' failed 2 consecutive health checks! Rerouting traffic away.
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode0' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode1' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode2' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode3' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode4' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode5' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode6' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode7' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode8' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode9' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode10' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode11' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode12' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode13' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode14' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode15' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode16' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode17' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode18' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - Routed path '/paymentShortCode19' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' recovered! Entering slow-start warm-up ramp.
-2026-12-30 14:50:32 [system] - Routed path '/test0' to node 'node-alpha' (http://instance-alpha:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - All backend nodes are unhealthy! Outage imminent.
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.urlshortener.resilience.CircuitBreakerAndRoutingTest
+2026-12-30 18:20:06 [system] - Routed path '/abc123' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' experienced probe degradation (failure count: 1). Traffic share decayed.
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' failed 2 consecutive health checks! Rerouting traffic away.
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode0' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode1' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode2' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode3' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode4' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode5' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode6' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode7' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode8' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode9' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode10' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode11' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode12' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode13' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode14' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode15' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode16' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode17' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode18' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - Routed path '/paymentShortCode19' to node 'node-beta' (http://instance-beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' recovered! Entering slow-start warm-up ramp.
+2026-12-30 18:20:06 [system] - Routed path '/test0' to node 'node-alpha' (http://instance-alpha:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - All backend nodes are unhealthy! Outage imminent.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.urlshortener.resilience.CircuitBreakerAndRoutingTest
 [INFO] Running com.urlshortener.routing.BanditRouterTest
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - BanditRouter strategy updated to: EPSILON_GREEDY
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Registered destination variant 'v1' (https://example.com/v1) for campaign 'limitedCampaign'
-2026-12-30 14:50:32 [system] - Registered destination variant 'v2' (https://example.com/v2) for campaign 'limitedCampaign'
-2026-12-30 14:50:32 [system] - Registered destination variant 'v3' (https://example.com/v3) for campaign 'limitedCampaign'
-2026-12-30 14:50:32 [system] - Registered destination variant 'v4' (https://example.com/v4) for campaign 'limitedCampaign'
-2026-12-30 14:50:32 [system] - Registered destination variant 'v5' (https://example.com/v5) for campaign 'limitedCampaign'
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
-2026-12-30 14:50:32 [system] - BanditRouter strategy updated to: THOMPSON_SAMPLING
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
-2026-12-30 14:50:32 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.urlshortener.routing.BanditRouterTest
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - BanditRouter strategy updated to: EPSILON_GREEDY
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Registered destination variant 'v1' (https://example.com/v1) for campaign 'limitedCampaign'
+2026-12-30 18:20:06 [system] - Registered destination variant 'v2' (https://example.com/v2) for campaign 'limitedCampaign'
+2026-12-30 18:20:06 [system] - Registered destination variant 'v3' (https://example.com/v3) for campaign 'limitedCampaign'
+2026-12-30 18:20:06 [system] - Registered destination variant 'v4' (https://example.com/v4) for campaign 'limitedCampaign'
+2026-12-30 18:20:06 [system] - Registered destination variant 'v5' (https://example.com/v5) for campaign 'limitedCampaign'
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v1' (https://example.com/lander-v1) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - Registered destination variant 'variant-landing-v2' (https://example.com/lander-v2) for campaign 'landingPageTest'
+2026-12-30 18:20:06 [system] - BanditRouter strategy updated to: THOMPSON_SAMPLING
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v1': converted=true, alpha={:.1f}, beta={:.1f}
+2026-12-30 18:20:06 [system] - Recorded conversion feedback for campaign 'landingPageTest', variant 'variant-landing-v2': converted=false, alpha={:.1f}, beta={:.1f}
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.urlshortener.routing.BanditRouterTest
 [INFO] Running com.urlshortener.routing.EwmaNodeScorerTest
-2026-12-30 14:50:32 [system] - Updated EWMA for node node-tau: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node node-1: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node node-1: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node fast-node: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node fast-node: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node slow-node: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node slow-node: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node healthy-node: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node degraded-node: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node degraded-node: latency={:.2f}ms, errorRate={:.4f}
-2026-12-30 14:50:32 [system] - Updated EWMA for node degraded-node: latency={:.2f}ms, errorRate={:.4f}
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.urlshortener.routing.EwmaNodeScorerTest
+2026-12-30 18:20:06 [system] - Updated EWMA for node node-tau: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node node-1: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node node-1: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node fast-node: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node fast-node: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node slow-node: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node slow-node: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node healthy-node: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node degraded-node: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node degraded-node: latency={:.2f}ms, errorRate={:.4f}
+2026-12-30 18:20:06 [system] - Updated EWMA for node degraded-node: latency={:.2f}ms, errorRate={:.4f}
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.urlshortener.routing.EwmaNodeScorerTest
 [INFO] Running com.urlshortener.routing.TrafficRouterFailoverTest
-2026-12-30 14:50:32 [system] - TrafficRouter routing mode updated to: EWMA_WEIGHTED
-2026-12-30 14:50:32 [system] - Routed path '/test' to node 'node-alpha' (http://alpha:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - TrafficRouter routing mode updated to: ROUND_ROBIN
-2026-12-30 14:50:32 [system] - Routed path '/test' to node 'node-beta' (http://beta:8080) [weightModifier={:.2f}]
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' experienced probe degradation (failure count: 1). Traffic share decayed.
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' failed 2 consecutive health checks! Rerouting traffic away.
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' recovered! Entering slow-start warm-up ramp.
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' experienced probe degradation (failure count: 1). Traffic share decayed.
-2026-12-30 14:50:32 [system] - [TRAFFIC ROUTER] Node 'node-alpha' failed 2 consecutive health checks! Rerouting traffic away.
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.urlshortener.routing.TrafficRouterFailoverTest
+2026-12-30 18:20:06 [system] - TrafficRouter routing mode updated to: EWMA_WEIGHTED
+2026-12-30 18:20:06 [system] - Routed path '/test' to node 'node-alpha' (http://alpha:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - TrafficRouter routing mode updated to: ROUND_ROBIN
+2026-12-30 18:20:06 [system] - Routed path '/test' to node 'node-beta' (http://beta:8080) [weightModifier={:.2f}]
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' experienced probe degradation (failure count: 1). Traffic share decayed.
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' failed 2 consecutive health checks! Rerouting traffic away.
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' recovered! Entering slow-start warm-up ramp.
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' experienced probe degradation (failure count: 1). Traffic share decayed.
+2026-12-30 18:20:06 [system] - [TRAFFIC ROUTER] Node 'node-alpha' failed 2 consecutive health checks! Rerouting traffic away.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.urlshortener.routing.TrafficRouterFailoverTest
 [INFO] Running com.urlshortener.security.JwtAndSecurityStartupTest
-2026-12-30 14:50:32 [system] - Could not detect default configuration classes for test class [com.urlshortener.security.JwtAndSecurityStartupTest]: JwtAndSecurityStartupTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-30 14:50:32 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.security.JwtAndSecurityStartupTest
-2026-12-30 14:50:32 [system] - Could not detect default configuration classes for test class [com.urlshortener.security.JwtAndSecurityStartupTest]: JwtAndSecurityStartupTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-30 14:50:32 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.security.JwtAndSecurityStartupTest
+2026-12-30 18:20:06 [system] - Could not detect default configuration classes for test class [com.urlshortener.security.JwtAndSecurityStartupTest]: JwtAndSecurityStartupTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30 18:20:06 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.security.JwtAndSecurityStartupTest
+2026-12-30 18:20:06 [system] - Could not detect default configuration classes for test class [com.urlshortener.security.JwtAndSecurityStartupTest]: JwtAndSecurityStartupTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-30 18:20:06 [system] - Found @SpringBootConfiguration com.urlshortener.UrlShortenerApplication for test class com.urlshortener.security.JwtAndSecurityStartupTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -641,7 +653,7 @@ You may wish to exclude one of them to ensure predictable runtime behavior
 
  :: Spring Boot ::                (v4.1.0)
 
-2026-12-30 14:50:32 [system] - 
+2026-12-30 18:20:06 [system] - 
 
 Found multiple occurrences of org.json.JSONObject on the class path:
 
@@ -650,31 +662,30 @@ Found multiple occurrences of org.json.JSONObject on the class path:
 
 You may wish to exclude one of them to ensure predictable runtime behavior
 
-2026-12-30 14:50:32 [system] - Starting JwtAndSecurityStartupTest using Java 25 with PID 24712 (started by Rishi Raj in D:\URL Shortener with Click Analytics\backend)
-2026-12-30 14:50:32 [system] - Running with Spring Boot v4.1.0, Spring v7.0.8
-2026-12-30 14:50:32 [system] - No active profile set, falling back to 1 default profile: "default"
-2026-12-30 14:50:32 [system] - Redis stream poll warning #6 (backing off 3200ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
-2026-12-30 14:50:32 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-12-30 14:50:32 [system] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-30 14:50:32 [system] - Finished Spring Data repository scanning in 33 ms. Found 8 JPA repository interfaces.
-2026-12-30 14:50:32 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
-2026-12-30 14:50:32 [system] - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickAnomalyLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickEventDedupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRollupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.DeadLetterEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ProcessedEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UrlRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2026-12-30 14:50:33 [system] - Finished Spring Data repository scanning in 7 ms. Found 0 Redis repository interfaces.
-2026-12-30 14:50:33 [system] - HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-12-30 14:50:33 [system] - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-30 14:50:33 [system] - HikariPool-3 - Starting...
-2026-12-30 14:50:33 [system] - HikariPool-3 - Added connection conn4: url=jdbc:h2:mem:securitytest user=SA
-2026-12-30 14:50:33 [system] - HikariPool-3 - Start completed.
-2026-12-30 14:50:33 [system] - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-30 14:50:33 [system] - HHH10001005: Database info:
+2026-12-30 18:20:06 [system] - Starting JwtAndSecurityStartupTest using Java 25 with PID 21344 (started by Rishi Raj in D:\URL Shortener with Click Analytics\backend)
+2026-12-30 18:20:06 [system] - Running with Spring Boot v4.1.0, Spring v7.0.8
+2026-12-30 18:20:06 [system] - No active profile set, falling back to 1 default profile: "default"
+2026-12-30 18:20:06 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30 18:20:06 [system] - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-30 18:20:06 [system] - Finished Spring Data repository scanning in 27 ms. Found 8 JPA repository interfaces.
+2026-12-30 18:20:06 [system] - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-30 18:20:06 [system] - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickAnomalyLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickEventDedupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ClickRollupRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.DeadLetterEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.ProcessedEventRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UrlRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.urlshortener.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-30 18:20:06 [system] - Finished Spring Data repository scanning in 16 ms. Found 0 Redis repository interfaces.
+2026-12-30 18:20:06 [system] - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-30 18:20:06 [system] - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-30 18:20:06 [system] - HikariPool-3 - Starting...
+2026-12-30 18:20:06 [system] - HikariPool-3 - Added connection conn4: url=jdbc:h2:mem:securitytest user=SA
+2026-12-30 18:20:06 [system] - HikariPool-3 - Start completed.
+2026-12-30 18:20:06 [system] - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-30 18:20:06 [system] - HHH10001005: Database info:
 	Database JDBC URL [jdbc:h2:mem:securitytest]
 	Database driver: H2 JDBC Driver
 	Database dialect: H2Dialect
@@ -686,80 +697,80 @@ You may wish to exclude one of them to ensure predictable runtime behavior
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-30 14:50:33 [system] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-30 14:50:33 [system] - HHH100501: Automatic JDBC statement batching enabled (maximum batch size 20)
-2026-12-30 14:50:33 [system] - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-30 14:50:33 [system] - Seeded benchmark URL: bench_warm_1 -> https://juspay.in/products
-2026-12-30 14:50:33 [system] - Seeded benchmark URL: bench_warm_2 -> https://juspay.in/hyper-sdk
-2026-12-30 14:50:33 [system] - Seeded benchmark URL: bench_warm_3 -> https://juspay.in/developer
-2026-12-30 14:50:33 [system] - Seeded benchmark URL: bench_cb_probe -> https://juspay.in/resilience
-2026-12-30 14:50:33 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
-2026-12-30 14:50:33 [system] - ClickEventConsumer background pipeline started.
-2026-12-30 14:50:33 [system] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
-2026-12-30 14:50:33 [system] - Exposing 3 endpoints beneath base path '/actuator'
-2026-12-30 14:50:33 [system] - Started JwtAndSecurityStartupTest in 1.583 seconds (process running for 37.437)
-2026-12-30 14:50:34 [system] - Initializing Spring TestDispatcherServlet ''
-2026-12-30 14:50:34 [system] - Initializing Servlet ''
-2026-12-30 14:50:34 [system] - Completed initialization in 0 ms
-2026-12-30 14:50:34 [system] - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'secretKey' defined in com.urlshortener.config.JwtConfiguration: Failed to instantiate [javax.crypto.SecretKey]: Factory method 'secretKey' threw exception with message: JWT secret must be at least 256 bits (32 bytes) for HMAC-SHA256. Found: 17 bytes.
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.734 s -- in com.urlshortener.security.JwtAndSecurityStartupTest
+2026-12-30 18:20:06 [system] - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-30 18:20:06 [system] - HHH100501: Automatic JDBC statement batching enabled (maximum batch size 20)
+2026-12-30 18:20:06 [system] - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-30 18:20:06 [system] - Seeded benchmark URL: bench_warm_1 -> https://juspay.in/products
+2026-12-30 18:20:06 [system] - Seeded benchmark URL: bench_warm_2 -> https://juspay.in/hyper-sdk
+2026-12-30 18:20:06 [system] - Seeded benchmark URL: bench_warm_3 -> https://juspay.in/developer
+2026-12-30 18:20:06 [system] - Seeded benchmark URL: bench_cb_probe -> https://juspay.in/resilience
+2026-12-30 18:20:07 [system] - [CACHE WARMER] Registered proactive warming listener on circuit breaker: redisCache
+2026-12-30 18:20:07 [system] - ClickEventConsumer background pipeline started.
+2026-12-30 18:20:07 [system] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-30 18:20:07 [system] - Exposing 3 endpoints beneath base path '/actuator'
+2026-12-30 18:20:07 [system] - Started JwtAndSecurityStartupTest in 1.34 seconds (process running for 49.737)
+2026-12-30 18:20:07 [system] - Initializing Spring TestDispatcherServlet ''
+2026-12-30 18:20:07 [system] - Initializing Servlet ''
+2026-12-30 18:20:07 [system] - Completed initialization in 1 ms
+2026-12-30 18:20:07 [system] - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'secretKey' defined in com.urlshortener.config.JwtConfiguration: Failed to instantiate [javax.crypto.SecretKey]: Factory method 'secretKey' threw exception with message: JWT secret must be at least 256 bits (32 bytes) for HMAC-SHA256. Found: 17 bytes.
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.486 s -- in com.urlshortener.security.JwtAndSecurityStartupTest
 [INFO] Running com.urlshortener.service.AnomalyDetectorTest
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=67.45 >= 3.00 (median=50.0, MAD=1.0, count=150)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 150 from shortCode promoPaymentPage baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=87.69 >= 3.00 (median=50.0, MAD=1.0, count=180)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 180 from shortCode promoPaymentPage baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=107.92 >= 3.00 (median=50.0, MAD=1.0, count=210)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 210 from shortCode promoPaymentPage baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=134.90 >= 3.00 (median=50.0, MAD=1.0, count=250)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 250 from shortCode promoPaymentPage baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=168.63 >= 3.00 (median=50.0, MAD=1.0, count=300)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 300 from shortCode promoPaymentPage baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=202.35 >= 3.00 (median=50.0, MAD=1.0, count=350)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 350 from shortCode promoPaymentPage baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode juspayOffer - Velocity breach: 6 requests in 10s window (threshold: 5) from IP hash ccfd00a872db5de0a59b4da41337019d1a8e5673bbd2f56546fb84bee4aa9b92
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
-2026-12-30 14:50:34 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
-2026-12-30 14:50:34 [system] - Sustained traffic elevation across 10 consecutive buckets for shortCode viralCampaignHit. Re-baselining established.
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.urlshortener.service.AnomalyDetectorTest
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=67.45 >= 3.00 (median=50.0, MAD=1.0, count=150)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 150 from shortCode promoPaymentPage baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=87.69 >= 3.00 (median=50.0, MAD=1.0, count=180)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 180 from shortCode promoPaymentPage baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=107.92 >= 3.00 (median=50.0, MAD=1.0, count=210)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 210 from shortCode promoPaymentPage baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=134.90 >= 3.00 (median=50.0, MAD=1.0, count=250)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 250 from shortCode promoPaymentPage baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=168.63 >= 3.00 (median=50.0, MAD=1.0, count=300)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 300 from shortCode promoPaymentPage baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode promoPaymentPage - Robust Z-Score spike: Z=202.35 >= 3.00 (median=50.0, MAD=1.0, count=350)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 350 from shortCode promoPaymentPage baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode juspayOffer - Velocity breach: 6 requests in 10s window (threshold: 5) from IP hash ccfd00a872db5de0a59b4da41337019d1a8e5673bbd2f56546fb84bee4aa9b92
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Anomaly detected: STATISTICAL_VOLUME_SPIKE for shortCode viralCampaignHit - Robust Z-Score spike: Z=121.41 >= 3.00 (median=20.0, MAD=1.0, count=200)
+2026-12-30 18:20:07 [system] - Quarantining bucket count 200 from shortCode viralCampaignHit baseline to prevent model poisoning.
+2026-12-30 18:20:07 [system] - Sustained traffic elevation across 10 consecutive buckets for shortCode viralCampaignHit. Re-baselining established.
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.urlshortener.service.AnomalyDetectorTest
 [INFO] Running com.urlshortener.service.AuthenticationServiceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.331 s -- in com.urlshortener.service.AuthenticationServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.338 s -- in com.urlshortener.service.AuthenticationServiceTest
 [INFO] Running com.urlshortener.service.MultiInstanceCorrectnessTest
-2026-12-30 14:50:34 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode splitBurstLink - Velocity breach: 11 requests in 10s window (threshold: 10) from IP hash ada689be3f7b7bd1f2bf3ec727b2d43560350c032dd62e15adeeafc8812d9a69
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 s -- in com.urlshortener.service.MultiInstanceCorrectnessTest
+2026-12-30 18:20:08 [system] - Anomaly detected: BOT_BURST_VELOCITY for shortCode splitBurstLink - Velocity breach: 11 requests in 10s window (threshold: 10) from IP hash ada689be3f7b7bd1f2bf3ec727b2d43560350c032dd62e15adeeafc8812d9a69
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.179 s -- in com.urlshortener.service.MultiInstanceCorrectnessTest
 [INFO] Running com.urlshortener.service.ObservabilityAndTracingTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.urlshortener.service.ObservabilityAndTracingTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.urlshortener.service.ObservabilityAndTracingTest
 [INFO] Running com.urlshortener.service.ProductBasicsAndSecurityTest
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.828 s -- in com.urlshortener.service.ProductBasicsAndSecurityTest
+2026-12-30 18:20:09 [system] - Redis stream poll warning #7 (backing off 3200ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.210 s -- in com.urlshortener.service.ProductBasicsAndSecurityTest
 [INFO] Running com.urlshortener.service.RateLimitingAndCacheHardenTest
-[IN-PROCESS MICROBENCHMARK (NOT END-TO-END)] Cache Cold Avg: 2.833 ms | Cache Warm Avg: 0.0001 ms | In-Process Speedup: 40520.9x
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.312 s -- in com.urlshortener.service.RateLimitingAndCacheHardenTest
+[IN-PROCESS MICROBENCHMARK (NOT END-TO-END)] Cache Cold Avg: 2.760 ms | Cache Warm Avg: 0.0001 ms | In-Process Speedup: 38016.2x
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.574 s -- in com.urlshortener.service.RateLimitingAndCacheHardenTest
 [INFO] Running com.urlshortener.util.Base62EncoderTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.urlshortener.util.Base62EncoderTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.urlshortener.util.Base62EncoderTest
 [INFO] Running com.urlshortener.util.ClientIpResolverTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.urlshortener.util.ClientIpResolverTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.urlshortener.util.ClientIpResolverTest
 [INFO] Running com.urlshortener.util.IpHashUtilTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.urlshortener.util.IpHashUtilTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.urlshortener.util.IpHashUtilTest
 [INFO] Running com.urlshortener.util.SnowflakeIdGeneratorTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.urlshortener.util.SnowflakeIdGeneratorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in com.urlshortener.util.SnowflakeIdGeneratorTest
 [INFO] Running com.urlshortener.util.UrlSafetyValidatorTest
-[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in com.urlshortener.util.UrlSafetyValidatorTest
-2026-12-30 14:50:36 [system] - Redis stream poll warning #7 (backing off 3200ms): LettuceConnectionFactory has been STOPPED. Use start() to initialize it
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.240 s -- in com.urlshortener.util.UrlSafetyValidatorTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -767,6 +778,7 @@ You may wish to exclude one of them to ensure predictable runtime behavior
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.5.0:jar (default-jar) @ url-shortener-service ---
+[INFO] Building jar: D:\URL Shortener with Click Analytics\backend\target\url-shortener-service-1.0.0.jar
 [INFO] 
 [INFO] --- spring-boot:4.1.0:repackage (repackage) @ url-shortener-service ---
 [INFO] Replacing main artifact D:\URL Shortener with Click Analytics\backend\target\url-shortener-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
@@ -785,92 +797,95 @@ WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicA
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
 Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-14:50:43.839 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
-14:50:43.845 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
-14:50:44.211 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
-14:50:44.696 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
-14:50:44.698 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
-14:50:44.749 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+18:20:17.347 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+18:20:17.352 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+18:20:17.369 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+18:20:17.718 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+18:20:18.141 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+18:20:18.142 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+18:20:18.169 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
   Server Version: 29.8.0
   API Version: 1.56
   Operating System: Docker Desktop
   Total Memory: 4919 MB
-14:50:45.784 [main] INFO tc.testcontainers/ryuk:0.6.0 -- Creating container for image: testcontainers/ryuk:0.6.0
-14:50:46.364 [main] INFO tc.testcontainers/ryuk:0.6.0 -- Container testcontainers/ryuk:0.6.0 is starting: e649ef87104356e60891e0277a32f9579bb23fbfdb0c39e42d8c29757803fc1c
-14:50:47.295 [main] INFO tc.testcontainers/ryuk:0.6.0 -- Container testcontainers/ryuk:0.6.0 started in PT1.510082S
-14:50:47.307 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
-14:50:47.307 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
-14:50:47.308 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
-14:50:47.308 [main] INFO tc.redis:7-alpine -- Creating container for image: redis:7-alpine
-14:50:47.562 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine is starting: 285438e242604780a66988426af56b198129267abf8b3fff4cf9b32166decca3
-14:50:48.381 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine started in PT1.0731176S
-14:50:48.562 [main] WARN com.urlshortener.pipeline.RedisStreamClickConsumer -- Redis stream poll warning #1 (backing off 200ms): Error in execution (Cause: NOGROUP No such key 'test:stream:uninit:587cbb1b-d275-477d-b17a-7a27e6e329a7' or consumer group 'test:group:nonexistent' in XREADGROUP with GROUP option)
-14:50:48.635 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:nonexistent' on stream 'test:stream:uninit:587cbb1b-d275-477d-b17a-7a27e6e329a7' with MKSTREAM
-14:50:49.009 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:faea02ab-7a15-4b8b-b7ec-8adf0223afe0' on stream 'test:stream:84cfb646-3872-4ebc-8d9e-bc965741a2aa' with MKSTREAM
-14:50:49.196 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:8b735f3a-cf95-4888-8ce9-b4cbd6d53c40' on stream 'test:stream:3e19823d-aa9b-45ae-9753-adf0290e3d16' with MKSTREAM
-14:50:49.209 [main] WARN com.urlshortener.pipeline.RedisStreamClickConsumer -- Redis stream poll warning #1 (backing off 200ms): Error in execution (Cause: NOGROUP No such key 'test:stream:3e19823d-aa9b-45ae-9753-adf0290e3d16' or consumer group 'test:group:8b735f3a-cf95-4888-8ce9-b4cbd6d53c40' in XREADGROUP with GROUP option)
-14:50:49.210 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:8b735f3a-cf95-4888-8ce9-b4cbd6d53c40' on stream 'test:stream:3e19823d-aa9b-45ae-9753-adf0290e3d16' with MKSTREAM
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.297 s -- in com.urlshortener.pipeline.RedisStreamColdStartAndFaultRecoveryIT
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+18:20:19.011 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+18:20:19.529 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 8bf8ccea208b299eb332f00e20f33971174dd61350b3ab73c58f7af089a1cbf0
+18:20:20.470 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT1.458758S
+18:20:20.479 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+18:20:20.480 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+18:20:20.480 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+18:20:20.481 [main] INFO tc.redis:7-alpine -- Creating container for image: redis:7-alpine
+18:20:20.658 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine is starting: a9af4144fb07e92c6129c3f651e70995d4ed1a3961033b3b9f9b861c4d1ad8e8
+18:20:21.566 [main] INFO tc.redis:7-alpine -- Container redis:7-alpine started in PT1.0849385S
+18:20:21.727 [main] WARN com.urlshortener.pipeline.RedisStreamClickConsumer -- Redis stream poll warning #1 (backing off 200ms): Error in execution (Cause: NOGROUP No such key 'test:stream:uninit:61b1e883-50e1-4ef0-b4f6-67897cd659f9' or consumer group 'test:group:nonexistent' in XREADGROUP with GROUP option)
+18:20:21.784 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:nonexistent' on stream 'test:stream:uninit:61b1e883-50e1-4ef0-b4f6-67897cd659f9' with MKSTREAM
+18:20:22.202 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:b532e400-e091-4785-8470-e17d39c4e578' on stream 'test:stream:680aa745-5283-407a-a0cb-0262d2eba3a5' with MKSTREAM
+18:20:22.405 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:120c8905-2a9c-4041-b13a-dc72452622a0' on stream 'test:stream:15f8396a-bf1a-4ab0-a81f-45d3d6ef566f' with MKSTREAM
+18:20:22.426 [main] WARN com.urlshortener.pipeline.RedisStreamClickConsumer -- Redis stream poll warning #1 (backing off 200ms): Error in execution (Cause: NOGROUP No such key 'test:stream:15f8396a-bf1a-4ab0-a81f-45d3d6ef566f' or consumer group 'test:group:120c8905-2a9c-4041-b13a-dc72452622a0' in XREADGROUP with GROUP option)
+18:20:22.428 [main] INFO com.urlshortener.pipeline.RedisStreamClickConsumer -- Initialized consumer group 'test:group:120c8905-2a9c-4041-b13a-dc72452622a0' on stream 'test:stream:15f8396a-bf1a-4ab0-a81f-45d3d6ef566f' with MKSTREAM
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.396 s -- in com.urlshortener.pipeline.RedisStreamColdStartAndFaultRecoveryIT
 [INFO] Running com.urlshortener.pipeline.RedisStreamProcessDurabilityIT
-[HAZARD WORKER] [PROCESS 3492] Starting consumer in mode: WORKER total: 20 crashAt: 10
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_0
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_1
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_2
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_3
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_4
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_5
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_6
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_7
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_8
-[HAZARD WORKER] [PROCESS 3492] Acknowledged event evt_9
-[HAZARD WORKER] [PROCESS 3492] [HAZARD_POINT] DB committed evt_10 BUT dying BEFORE XACK!
-[HAZARD RECOVERY] [PROCESS 2720] Starting consumer in mode: RECOVERY total: 20 crashAt: 0
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Claiming pending records from 10 to 20
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Dedup check: evt_10 already in DB! Acknowledging without duplicate insertion.
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_10
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_11
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_12
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_13
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_14
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_15
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_16
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_17
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_18
-[HAZARD RECOVERY] [RECOVERY PROCESS 2720] Recovered & acknowledged evt_19
+[HAZARD WORKER] [PROCESS 5848] Starting consumer in mode: WORKER total: 20 crashAt: 10
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_0
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_1
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_2
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_3
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_4
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_5
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_6
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_7
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_8
+[HAZARD WORKER] [PROCESS 5848] Acknowledged event evt_9
+[HAZARD WORKER] [PROCESS 5848] [HAZARD_POINT] DB committed evt_10 BUT dying BEFORE XACK!
+[HAZARD RECOVERY] [PROCESS 27836] Starting consumer in mode: RECOVERY total: 20 crashAt: 0
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Claiming pending records from 10 to 20
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Dedup check: evt_10 already in DB! Acknowledging without duplicate insertion.
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_10
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_11
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_12
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_13
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_14
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_15
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_16
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_17
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_18
+[HAZARD RECOVERY] [RECOVERY PROCESS 27836] Recovered & acknowledged evt_19
 [HAZARD RECOVERY] [RECOVERY PROCESS] Completed recovery. Total dedup skips: 1
-[DURABILITY SCALE DRILL] Random kill seed: 1798622451158
-[DURABILITY SCALE DRILL] Random kill points: Kill 1 at 1189, Kill 2 at 5144
+[DURABILITY SCALE DRILL] Random kill seed: 1798635024130
+[DURABILITY SCALE DRILL] Random kill points: Kill 1 at 1262, Kill 2 at 4174
 SUCCESS: Verified 10,000-event multi-kill durability drill!
-[WORKER-1 OUT] [PROCESS 12276] Starting consumer in mode: WORKER total: 20 crashAt: 10
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_0
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_1
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_2
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_3
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_4
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_5
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_6
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_7
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_8
-[WORKER-1 OUT] [PROCESS 12276] Acknowledged event evt_9
-[WORKER-1 OUT] [PROCESS 12276] Worker reached event 10 -> pausing for SIGKILL / abort...
->>> [FAULT INJECTION] Executing kill -9 (destroyForcibly) on OS PID: 12276
+[WORKER-1 OUT] [PROCESS 18336] Starting consumer in mode: WORKER total: 20 crashAt: 10
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_0
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_1
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_2
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_3
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_4
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_5
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_6
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_7
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_8
+[WORKER-1 OUT] [PROCESS 18336] Acknowledged event evt_9
+[WORKER-1 OUT] [PROCESS 18336] Worker reached event 10 -> pausing for SIGKILL / abort...
+>>> [FAULT INJECTION] Executing kill -9 (destroyForcibly) on OS PID: 18336
 >>> [RECOVERY PHASE] Spawning independent recovery OS process...
-[RECOVERY OUT] [PROCESS 25328] Starting consumer in mode: RECOVERY total: 20 crashAt: 0
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Claiming pending records from 10 to 20
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_10
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_11
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_12
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_13
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_14
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_15
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_16
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_17
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_18
-[RECOVERY OUT] [RECOVERY PROCESS 25328] Recovered & acknowledged evt_19
+[RECOVERY OUT] [PROCESS 20628] Starting consumer in mode: RECOVERY total: 20 crashAt: 0
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Claiming pending records from 10 to 20
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_10
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_11
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_12
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_13
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_14
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_15
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_16
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_17
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_18
+[RECOVERY OUT] [RECOVERY PROCESS 20628] Recovered & acknowledged evt_19
 [RECOVERY OUT] [RECOVERY PROCESS] Completed recovery. Total dedup skips: 0
 SUCCESS: Verified cross-process kill -9 recovery with exact totals (20/20 events)!
 Real Wall-Clock Idle Times: MsgA=701ms, MsgB=300ms, Threshold=500ms
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.88 s -- in com.urlshortener.pipeline.RedisStreamProcessDurabilityIT
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.63 s -- in com.urlshortener.pipeline.RedisStreamProcessDurabilityIT
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -881,6 +896,6 @@ Real Wall-Clock Idle Times: MsgA=701ms, MsgB=300ms, Threshold=500ms
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  01:10 min
-[INFO] Finished at: 2026-12-30T14:51:03+05:30
+[INFO] Total time:  01:22 min
+[INFO] Finished at: 2026-12-30T18:20:36+05:30
 [INFO] ------------------------------------------------------------------------

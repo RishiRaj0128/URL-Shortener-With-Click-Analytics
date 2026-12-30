@@ -131,11 +131,7 @@ Every claim in this repository is accompanied by concrete, reproducible evidence
 - Node.js 20+ (for frontend & evaluation scripts)
 - Git
 
-> **Testcontainers + Docker Engine 29+ Note:** `backend/pom.xml` pins `org.testcontainers:junit-jupiter:1.19.7`, whose bundled `docker-java` defaults to an older API version rejected by Docker Engine 29+ (min API `1.40`). Run the full suite locally with:
-> ```bash
-> DOCKER_API_VERSION=1.44 mvn -f backend/pom.xml verify -Dapi.version=1.44 --batch-mode
-> ```
-> Verified result (`docs/evidence/mvn_verify_full.txt`): **165 run, 165 passed, 0 failures, 0 errors, 0 skipped** (`158` Surefire + `7` Failsafe ITs). Neither `.github/workflows/ci.yml` nor `.github/workflows/verify-benchmarks.yml` currently sets `DOCKER_API_VERSION=1.44` / `-Dapi.version=1.44`, so CI on `ubuntu-latest` may fail or skip Testcontainers tests if the runner upgrades to Docker Engine 29+.
+> **Test Suite Verification (`docs/evidence/mvn_verify_full.txt`):** Run `mvn -f backend/pom.xml verify --batch-mode` (with Docker running for Testcontainers `1.21.4`). Verified result: **165 run, 165 passed, 0 failures, 0 errors, 0 skipped** (`158` Surefire + `7` Failsafe ITs).
 
 ### Backend Setup
 

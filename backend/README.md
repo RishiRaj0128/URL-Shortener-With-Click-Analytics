@@ -590,7 +590,7 @@ This system is engineered to showcase core Data Science and Infrastructure patte
 > **Hardware Specifications & Test Environment:**
 > - **CPU**: 12th Gen Intel(R) Core(TM) i5-12450H (8 Cores / 12 Logical Processors @ 2.50GHz)
 > - **Retired Mock Figures:** Former headline numbers (`1.49 ms` warm, `2.70 ms` cold, `1.47 ms` mixed, `1.46 ms` Redis-slowed, and mock failover `15,000+` reqs) targeted a retired local Node.js mock server on port `8089`. See [`bench/results/retired/RETIRED_MANIFEST.md`](../bench/results/retired/RETIRED_MANIFEST.md) and the full 9-run verified live k6 table (`docs/evidence/k6_2026-12-30/summary.json`, including 5 threshold-failing runs and `UNCONFIRMED` degradation root cause) in the root [`README.md`](../README.md#performance-benchmarks--capacity-headroom-knee).
-> - **Testcontainers + Docker Engine 29+:** Run `DOCKER_API_VERSION=1.44 mvn verify -Dapi.version=1.44 --batch-mode` (Testcontainers `1.19.7` compatibility workaround; verified **165/165 passing** in `docs/evidence/mvn_verify_full.txt`). Required env var at runtime: `JWT_SECRET` (>= 32 bytes; no hardcoded fallback).
+> - **Test Suite:** Run `mvn verify --batch-mode` (Docker required for Testcontainers `1.21.4`; verified **165/165 passing** in `docs/evidence/mvn_verify_full.txt`). Required env var at runtime: `JWT_SECRET` (>= 32 bytes; no hardcoded fallback).
 
 ### What is Real vs. Simplified
 

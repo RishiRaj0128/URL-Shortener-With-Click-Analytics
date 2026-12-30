@@ -1,10 +1,12 @@
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 
-function runCmd(cmd) {
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+function runCmd(file, args) {
   try {
-    return execSync(cmd, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
+    return execFileSync(file, args, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
   } catch (err) {
     return (err.stdout || '') + '\n' + (err.stderr || '');
   }
@@ -12,7 +14,7 @@ function runCmd(cmd) {
 
 function getTcpRetrans(containerName) {
   try {
-    const snmp = runCmd(`docker exec ${containerName} cat /proc/net/snmp`);
+    const snmp = runCmd('docker', ['exec', containerName, 'cat', '/proc/net/snmp']);
     const lines = snmp.split('\n');
     for (let i = 0; i < lines.length; i++) {
       if (lines[i].startsWith('Tcp:')) {
@@ -32,30 +34,30 @@ function getTcpRetrans(containerName) {
 
 function getSsStats(containerName) {
   try {
-    return runCmd(`docker exec ${containerName} ss -s`);
+    return runCmd('docker', ['exec', containerName, 'ss', '-s']);
   } catch (e) {
     return '';
   }
 }
 
-function ensureNodesUp() {
+async function ensureNodesUp() {
   console.log('Ensuring nodes are UP...');
   for (let port of [8081, 8082, 8083]) {
     for (let i = 0; i < 30; i++) {
-      const h = runCmd(`docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-${port - 8080}:${port}/actuator/health`);
+      const h = runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', `http://app-${port - 8080}:${port}/actuator/health`]);
       if (h.includes('"status":"UP"')) {
         break;
       }
-      execSync('powershell -Command "Start-Sleep -Seconds 2"');
+      await sleep(2000);
     }
   }
   // Prime warmup probe
-  runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/bench_warm_1');
-  runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-2:8082/bench_warm_1');
-  runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-3:8083/bench_warm_1');
+  runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/bench_warm_1']);
+  runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-2:8082/bench_warm_1']);
+  runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-3:8083/bench_warm_1']);
 }
 
-function setNginxUpstreams(upstreamServers) {
+async function setNginxUpstreams(upstreamServers) {
   let conf = fs.readFileSync('router/nginx.conf', 'utf8');
   let upstreamBlock = '    upstream backend_nodes {\n        zone backend_nodes 64k;\n';
   for (const s of upstreamServers) {
@@ -67,9 +69,9 @@ function setNginxUpstreams(upstreamServers) {
   fs.writeFileSync('router/nginx.conf', conf, 'utf8');
 
   // Copy to container and reload
-  runCmd('docker cp router/nginx.conf urlshortener-router:/etc/nginx/nginx.conf');
-  runCmd('docker exec urlshortener-router nginx -s reload');
-  execSync('powershell -Command "Start-Sleep -Seconds 1"');
+  runCmd('docker', ['cp', 'router/nginx.conf', 'urlshortener-router:/etc/nginx/nginx.conf']);
+  runCmd('docker', ['exec', 'urlshortener-router', 'nginx', '-s', 'reload']);
+  await sleep(1000);
 }
 
 const conditions = [
@@ -96,14 +98,14 @@ const conditions = [
 const allResults = [];
 
 async function main() {
-  ensureNodesUp();
+  await ensureNodesUp();
 
   for (const cond of conditions) {
     console.log(`\n======================================================`);
     console.log(`Condition: ${cond.name} (${cond.id}) -> Target: ${cond.target}`);
     console.log(`======================================================`);
 
-    setNginxUpstreams(cond.upstreams);
+    await setNginxUpstreams(cond.upstreams);
 
     const conditionReps = [];
 
@@ -111,7 +113,7 @@ async function main() {
       console.log(`\n--- Repetition ${rep}/3 for ${cond.id} ---`);
 
       // Truncate nginx logs
-      runCmd('docker exec urlshortener-router sh -c "truncate -s 0 /var/log/nginx/access.log /var/log/nginx/error.log"');
+      runCmd('docker', ['exec', 'urlshortener-router', 'sh', '-c', 'truncate -s 0 /var/log/nginx/access.log /var/log/nginx/error.log']);
 
       const tcpRetransBefore = getTcpRetrans('urlshortener-router');
       const ssBefore = getSsStats('urlshortener-router');
@@ -119,17 +121,29 @@ async function main() {
       const outputFile = `/workspace/bench/results/nginx_tail_${cond.id}_rep_${rep}.json`;
       const hostOutputFile = path.resolve(`bench/results/nginx_tail_${cond.id}_rep_${rep}.json`);
 
-      const k6Cmd = `docker run --rm --network urlshortenerwithclickanalytics_default -v "${process.cwd()}:/workspace" -w /workspace -e BASE_URL=${cond.target} -e RATE=100 -e PRE_ALLOCATED_VUS=50 -e MAX_VUS=500 -e OUTPUT_FILE=${outputFile} grafana/k6:latest run bench/k6_in_network_repeatability.js`;
+      const k6Args = [
+        'run', '--rm',
+        '--network', 'urlshortenerwithclickanalytics_default',
+        '-v', `${process.cwd()}:/workspace`,
+        '-w', '/workspace',
+        '-e', `BASE_URL=${cond.target}`,
+        '-e', 'RATE=100',
+        '-e', 'PRE_ALLOCATED_VUS=50',
+        '-e', 'MAX_VUS=500',
+        '-e', `OUTPUT_FILE=${outputFile}`,
+        'grafana/k6:latest',
+        'run', 'bench/k6_in_network_repeatability.js',
+      ];
 
       console.log(`Running k6 100 RPS test...`);
-      runCmd(k6Cmd);
+      runCmd('docker', k6Args);
 
       const tcpRetransAfter = getTcpRetrans('urlshortener-router');
       const ssAfter = getSsStats('urlshortener-router');
       const retransDelta = tcpRetransAfter - tcpRetransBefore;
 
-      const accessLog = runCmd('docker exec urlshortener-router cat /var/log/nginx/access.log');
-      const errorLog = runCmd('docker exec urlshortener-router cat /var/log/nginx/error.log');
+      const accessLog = runCmd('docker', ['exec', 'urlshortener-router', 'cat', '/var/log/nginx/access.log']);
+      const errorLog = runCmd('docker', ['exec', 'urlshortener-router', 'cat', '/var/log/nginx/error.log']);
 
       // Parse access log for requests with rt >= 1.0s
       const lines = accessLog.split('\n').filter(l => l.trim().length > 0);
@@ -218,7 +232,7 @@ async function main() {
   }
 
   // Restore 3 upstreams
-  setNginxUpstreams(['app-1:8081', 'app-2:8082', 'app-3:8083']);
+  await setNginxUpstreams(['app-1:8081', 'app-2:8082', 'app-3:8083']);
 
   fs.writeFileSync('bench/results/nginx_tail_summary.json', JSON.stringify(allResults, null, 2), 'utf8');
   console.log('\nAll Nginx tail diagnostics completed. Summary written to bench/results/nginx_tail_summary.json');

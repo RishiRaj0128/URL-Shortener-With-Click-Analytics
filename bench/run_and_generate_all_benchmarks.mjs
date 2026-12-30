@@ -530,9 +530,11 @@ The measured Spring Boot startup duration (\`Started UrlShortenerApplication in 
   - Enforces provenance integrity: CI validates that every reported figure has an explicit \`[MEASURED: file]\` tag and rejects any unverified numbers.
   - **[ESTIMATED] Tag Banned**: Any table or metric row carrying an \`[ESTIMATED]\` tag is strictly banned and triggers an immediate CI build failure.
 - **What the CI Gate Does NOT Guarantee**:
+  - **Target Authenticity Disclaimer**: The CI gate verifies table-vs-raw JSON consistency, SHA-256 artifact hashes, and target URL/HTTP status assertions, **not that the target under test is the genuine production application instead of a test harness mock**.
   - Guarantees data file fidelity, NOT hardware execution isolation: cannot cryptographically attest that the raw data itself was captured on isolated physical bare-metal hardware without virtualization jitter.
-- **Test Suite Coverage**:
-  - CI gate executes all **84 tests** (\`mvn test\`), including unit tests, Testcontainers PostgreSQL integration tests, and the 10,000-event cross-process OS \`kill -9\` durability drill (\`RedisStreamProcessDurabilityIT\`).
+- **Test Suite Coverage & Classification**:
+  - CI gate executes all **165 tests** (\`mvn clean verify --batch-mode\`: 158 Surefire + 7 Failsafe ITs, 0 skipped), including unit tests, Testcontainers PostgreSQL integration tests, and the 10,000-event cross-process OS \`kill -9\` durability drill (\`RedisStreamProcessDurabilityIT\`).
+  - **Unit Test with Stubs Disclosure**: \`RedirectNonBlockingGeolocationTest\` is explicitly classified as a **unit test with stubs** (using Mockito stubs for \`GeolocationService\` Mono delay and \`DataSource\`), verifying non-blocking controller dispatch semantics rather than end-to-end network latency.
 `;
 }
 

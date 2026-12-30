@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 
@@ -12,8 +12,8 @@ if (!fs.existsSync(resultsDir)) {
 
 function getRedisStats() {
   try {
-    const rawCmd = execSync('docker exec urlshortener-redis redis-cli info commandstats', { encoding: 'utf8' });
-    const rawStats = execSync('docker exec urlshortener-redis redis-cli info stats', { encoding: 'utf8' });
+    const rawCmd = execFileSync('docker', ['exec', 'urlshortener-redis', 'redis-cli', 'info', 'commandstats'], { encoding: 'utf8' });
+    const rawStats = execFileSync('docker', ['exec', 'urlshortener-redis', 'redis-cli', 'info', 'stats'], { encoding: 'utf8' });
     
     const parseLines = (text) => {
       const out = {};
@@ -38,7 +38,7 @@ function getRedisStats() {
 
 function getAppPrometheus() {
   try {
-    const raw = execSync('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/actuator/prometheus', { encoding: 'utf8' });
+    const raw = execFileSync('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/actuator/prometheus'], { encoding: 'utf8' });
     return raw;
   } catch (err) {
     return '';
@@ -71,12 +71,23 @@ for (const rate of rates) {
     const outputFile = `/workspace/bench/results/rep_${rate}rps_run_${rep}.json`;
     const hostOutputFile = path.resolve(`bench/results/rep_${rate}rps_run_${rep}.json`);
 
-    const k6Cmd = `docker run --rm --network urlshortenerwithclickanalytics_default -v "${process.cwd()}:/workspace" -w /workspace -e RATE=${rate} -e PRE_ALLOCATED_VUS=100 -e MAX_VUS=1000 -e OUTPUT_FILE=${outputFile} grafana/k6:latest run bench/k6_in_network_repeatability.js`;
+    const k6Args = [
+      'run', '--rm',
+      '--network', 'urlshortenerwithclickanalytics_default',
+      '-v', `${process.cwd()}:/workspace`,
+      '-w', '/workspace',
+      '-e', `RATE=${rate}`,
+      '-e', 'PRE_ALLOCATED_VUS=100',
+      '-e', 'MAX_VUS=1000',
+      '-e', `OUTPUT_FILE=${outputFile}`,
+      'grafana/k6:latest',
+      'run', 'bench/k6_in_network_repeatability.js',
+    ];
 
-    console.log(`Executing k6 command: ${k6Cmd}`);
+    console.log(`Executing k6 command: docker ${k6Args.join(' ')}`);
     let k6Output = '';
     try {
-      k6Output = execSync(k6Cmd, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
+      k6Output = execFileSync('docker', k6Args, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
     } catch (err) {
       k6Output = (err.stdout || '') + '\n' + (err.stderr || '');
       console.log(`k6 exited with code ${err.status || 1} (threshold check). Capturing metrics anyway.`);

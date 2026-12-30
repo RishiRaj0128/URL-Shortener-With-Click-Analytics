@@ -3,7 +3,7 @@
 A hardened, production-grade URL shortening and traffic intelligence platform built with **Spring Boot**, **PostgreSQL**, **Redis**, **Resilience4j**, and **React**. Designed with senior engineering discipline: non-blocking redirect fast paths, distributed Snowflake ID generation, cluster-wide rate limiting and anomaly quarantine, multi-destination Bayesian A/B optimization, and infrastructure as code.
 
 [![CI Pipeline](https://github.com/RishiRaj0128/URL-Shortener-With-Click-Analytics/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
-[![Verification Suite](https://img.shields.io/badge/Unit%20%26%20Integration%20Tests-157%20Passing-brightgreen)](backend/)
+[![Verification Suite](https://img.shields.io/badge/Unit%20%26%20Integration%20Tests-165%20Passing-brightgreen)](docs/evidence/mvn_verify_full.txt)
 [![Incidents & Chaos Drills](https://img.shields.io/badge/Incidents%20%26%20Chaos-Documented-orange)](INCIDENTS.md)
 
 ---
@@ -12,10 +12,10 @@ A hardened, production-grade URL shortening and traffic intelligence platform bu
 
 - **Decoupled Redirect Fast Path**: Separates the public HTTP 302 redirect path from the database analytics path using Redis Cache and Redis Streams.
 - **Distributed Snowflake IDs**: 64-bit zero-coordination ID generation mapped to 10–11 character Base62 identifiers, eliminating sequential database locks and preventing enumeration scraping ([ADR 001](docs/adr/001-snowflake-vs-sequential-ids.md)).
-- **Multi-Instance Rate Limiting & Anomaly Detection**: Continuous token bucket rate limiting implemented in Redis Lua; shared sliding-window burst velocity and Robust Z-score anomaly quarantine ([ADR 002](docs/adr/002-redis-stream-eventual-consistency.md)).
-- **Multi-Destination A/B Link Optimization**: Bayesian Thompson Sampling with Beta-Bernoulli conjugate priors dynamically allocates traffic toward top-converting landing page variants, reducing opportunity cost (regret) by ~75% ([ADR 003](docs/adr/003-multi-armed-bandit-ab-optimization.md)).
-- **Enterprise Security & SSRF Defense**: Strict HTTP/HTTPS scheme enforcement, 2048-character bounds, DNS pre-resolution blocking loopback, RFC-1918 private subnets, cloud metadata (`169.254.169.254`), and recursive redirect loops ([ADR 004](docs/adr/004-ssrf-defense-in-depth.md), [SECURITY.md](docs/SECURITY.md)).
-- **Production Infrastructure & CI/CD**: Terraform AWS IaC (VPC, ALB, ECS Fargate, Multi-AZ RDS PostgreSQL, ElastiCache Redis) and GitHub Actions zero-static-secret deployment via AWS OIDC ([DEPLOY.md](docs/DEPLOY.md)).
+- **Multi-Instance Rate Limiting & Anomaly Detection**: Continuous token bucket rate limiting implemented in Redis Lua (in-memory Bucket4j fallback); live sliding-window IP burst velocity and Median/MAD Robust Z-score spike detection ([ADR 002](docs/adr/002-redis-stream-eventual-consistency.md)).
+- **Prototype Modules (Not Wired Into Live Traffic)**: `BanditRouter` (Beta-Bernoulli Thompson Sampling A/B routing, evaluated only via standalone Monte Carlo simulation in [`eval/BANDIT_REPORT.md`](eval/BANDIT_REPORT.md)), `ExplainableAnomalyClassifier` / `ClickFeatureExtractor`, and `EwmaNodeScorer` / `TrafficRouter` are implemented and unit-tested prototypes not invoked on the live redirect/consumer path.
+- **Enterprise Security & SSRF Defense**: Strict HTTP/HTTPS scheme enforcement, 2048-character bounds, DNS pre-resolution blocking loopback, RFC-1918 private subnets, cloud metadata (`169.254.169.254`), and recursive redirect loops ([ADR 004](docs/adr/004-ssrf-defense-in-depth.md), [SECURITY.md](docs/SECURITY.md)). Required `JWT_SECRET` (min 32 bytes; app fails startup if unset — no hardcoded fallback or default `spring.security.user` credentials).
+- **Infrastructure Templates & CI/CD**: Unvalidated Terraform AWS IaC templates (`infra/terraform/`) and ECS task definition JSON (`infra/ecs/task-definition.json`) plus GitHub Actions CI (`ci.yml`, `verify-benchmarks.yml`) and manual AWS OIDC deploy workflow (`deploy.yml`). **No live AWS deployment exists** ([DEPLOY.md](docs/DEPLOY.md)).
 
 ---
 
@@ -26,22 +26,22 @@ A hardened, production-grade URL shortening and traffic intelligence platform bu
 ```mermaid
 flowchart TD
     Client([Client Browser / HTTP Client])
-    ALB[AWS Application Load Balancer]
+    Nginx[Nginx Reverse Proxy]
     
-    subgraph ECS_Cluster [ECS Fargate Cluster]
+    subgraph Compose_Cluster [Docker Compose Cluster]
         App1[Spring Boot App 1]
         App2[Spring Boot App 2]
         App3[Spring Boot App 3]
     end
 
-    subgraph Data_Tier [Private Subnets Data Tier]
+    subgraph Data_Tier [Data Tier Containers]
         RedisCache[(Redis 7 Cache)]
-        RedisStream[(Redis Stream: click:events)]
-        Postgres[(PostgreSQL 15 Multi-AZ)]
+        RedisStream[(Redis Stream: clicks:stream)]
+        Postgres[(PostgreSQL 15)]
     end
 
-    Client -->|GET /shortCode| ALB
-    ALB --> App1 & App2 & App3
+    Client -->|GET /shortCode| Nginx
+    Nginx --> App1 & App2 & App3
 
     App1 -->|1. Fast Cache Read| RedisCache
     App1 -->|2. Non-blocking Event Publish| RedisStream
@@ -57,7 +57,7 @@ flowchart TD
     WorkerThread --> AnomalyEngine
     AnomalyEngine -->|Quarantine Bot Burst| Postgres
     AnomalyEngine -->|Valid Traffic| RollupEngine
-    RollupEngine -->|Hourly Batch Upsert| Postgres
+    RollupEngine -->|1-Min Window Upsert| Postgres
 ```
 
 ### Request Flow: Redirect Fast Path vs. Asynchronous Analytics
@@ -100,14 +100,14 @@ sequenceDiagram
 | Component | Technology | Rationale / Performance Specification |
 | :--- | :--- | :--- |
 | **Runtime** | Java 25 (LTS) / Spring Boot 4.1.0 | Virtual thread & container cgroup memory management |
-| **Persistence** | PostgreSQL 15 (AWS RDS Multi-AZ) | ACID persistence, hourly time-bucketed rollups (`click_rollups`) |
-| **Cache & Event Bus** | Redis 7 (ElastiCache) | L2 cache-aside + Redis Stream at-least-once consumer group |
+| **Persistence** | PostgreSQL 15 (Docker Compose; unvalidated RDS Terraform template) | ACID persistence, **1-minute** time-bucketed rollups (`click_rollups`) |
+| **Cache & Event Bus** | Redis 7 (Docker Compose; unvalidated ElastiCache template) | Cache-aside + Redis Streams consumer group (separate Lettuce factories: 150 ms cache / 2000 ms stream) |
 | **ID Generation** | Twitter Snowflake (64-bit) | 1,024 worker nodes, 4,096 IDs/ms per node, Base62 encoded |
-| **Traffic Optimization**| Bayesian Thompson Sampling | Beta-Bernoulli conjugate distributions for dynamic A/B routing |
-| **Rate Limiter** | Redis Continuous Token Bucket | Atomic continuous replenishment via Redis Lua script |
-| **Resilience** | Resilience4j Circuit Breakers | Fails fast to DB on Redis timeout (>200ms) with automated self-healing |
-| **Observability** | Micrometer, Prometheus & Grafana | W3C distributed tracing (`traceparent`), MDC log correlation, alert rules |
-| **Infrastructure** | Terraform 1.5+ & AWS ECS Fargate | Multi-AZ VPC, zero-public-compute private subnets, OIDC CI/CD |
+| **Traffic Optimization (Prototype)**| `BanditRouter` (Beta-Bernoulli Thompson Sampling) | Standalone prototype + simulation only; **not wired into live redirects** |
+| **Rate Limiter** | Redis Continuous Token Bucket | Atomic continuous replenishment via Redis Lua script (in-memory Bucket4j fallback) |
+| **Resilience** | Resilience4j Circuit Breakers | `redisCache` trips at 50% failure / 70% slow calls (>600 ms, sliding window 30, min 20 calls), fails fast to PostgreSQL |
+| **Observability** | Micrometer, Prometheus & Grafana | W3C distributed tracing (`traceparent`), MDC log correlation, 4 alert rules, 5 dashboard panels |
+| **Infrastructure** | Docker Compose + Nginx + unvalidated Terraform HCL | Local 3-node Compose cluster; AWS Terraform/ECS templates exist but are **not deployed** |
 
 ---
 
@@ -124,12 +124,14 @@ Every claim in this repository is accompanied by concrete, reproducible evidence
 
 ### Prerequisites
 
-- Java 17+
-- Maven 3.8+
-- PostgreSQL 12+
-- Redis 6+
-- Node.js 18+ (for frontend)
+- Java 25 (matches `backend/pom.xml`; `JWT_SECRET` env var >= 32 bytes required at startup)
+- Maven 3.9+
+- Docker Desktop / Engine (for Compose & Testcontainers integration tests)
+- PostgreSQL 15+ & Redis 7+ (if running outside Docker)
+- Node.js 20+ (for frontend & evaluation scripts)
 - Git
+
+> **Test Suite Verification (`docs/evidence/mvn_verify_full.txt`):** Run `mvn -f backend/pom.xml verify --batch-mode` (with Docker running for Testcontainers `1.21.4`). Verified result: **165 run, 165 passed, 0 failures, 0 errors, 0 skipped** (`158` Surefire + `7` Failsafe ITs).
 
 ### Backend Setup
 
@@ -612,20 +614,20 @@ This system is engineered to showcase core Data Science and Infrastructure patte
 
 > **Hardware Specifications & Test Environment:**
 > - **CPU**: 12th Gen Intel(R) Core(TM) i5-12450H (8 Cores / 12 Logical Processors @ 2.50GHz)
-> - **Memory**: 8.0 GB RAM
-> - **Operating System**: Microsoft Windows 11 Home Single Language (x86_64)
-> - **Load Profile**: Ramping virtual users (up to 30 VUs) across staged runs via k6 (`/bench/*.js`)
-> - **Target**: Local Spring Boot instance over HTTP (end-to-end socket roundtrip)
-> - **Raw Artifacts**: Committed JSON summaries available under [`bench/results/`](../bench/results/)
+> - **Retired Mock Figures:** Former headline numbers (`1.49 ms` warm, `2.70 ms` cold, `1.47 ms` mixed, `1.46 ms` Redis-slowed, and mock failover `15,000+` / `66,579` reqs) targeted a local Node.js mock server on port `8089` (with 100% 404s on cold raw) and are formally **RETIRED** in [`bench/results/retired/RETIRED_MANIFEST.md`](bench/results/retired/RETIRED_MANIFEST.md).
+> - **Fresh Verified Live Cluster Runs (2026-12-30, `docs/evidence/k6_2026-12-30/summary.json`):** Executed inside an isolated Docker Compose network (`sre_audit_tmp_default`, 3 Spring Boot nodes `1.5 CPU/1024M` each + Postgres + Redis + Nginx `max_fails=2 fail_timeout=5s`, `proxy_connect_timeout=500ms`) via `grafana/k6:latest` targeting `http://router:8080`. **Do not claim stable 100 or 200 RPS** — 5 of 9 runs failed thresholds, and the root cause of early/transient degradation remains **`UNCONFIRMED`** (consistent with INC-005).
 
-| Benchmark Scenario | Total Requests | Throughput (RPS) | p50 Latency | p95 Latency | p99 Latency | Error Rate |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Warm Cache Redirect (O(1) Cache Hit)** | 11,472 | 707.1 req/s | 1.49 ms | 3.04 ms | 3.81 ms | 0.00% |
-| **Cold Cache Redirect (PostgreSQL JPA Miss)** | 2,978 | 185.7 req/s | 2.70 ms | 3.79 ms | 4.74 ms | 0.00% |
-| **90/10 Zipfian Mixed Traffic Distribution** | 6,953 | 433.7 req/s | 1.47 ms | 2.74 ms | 3.43 ms | 0.00% |
-| **Redis Slowed with Circuit Breaker (Fail-Fast Fallback)** | 2,557 | 182.3 req/s | 1.46 ms | 2.48 ms | 3.09 ms | 0.00% |
-
-*(Note on In-Process Microbenchmarks: An in-process JVM nanoTime microbenchmark measuring purely internal HashMap / Cache get operations yields ~0.0001 ms, but is not representative of real end-to-end network socket and servlet overhead. We prioritize the end-to-end k6 figures above.)*
+| Run Order & Setting | Warm-Up Method | Sample Window | Reqs | 302 / Fail | Fail Rate | Dropped Iters | p50 (ms) | p95 (ms) | p99 (ms) | Exit | Failed Thresholds |
+| :--- | :--- | :--- | --: | --: | --: | --: | --: | --: | --: | :-: | :--- |
+| 1. `redirect_warm.js` @ 200 RPS (rep 1) | `setup()` 1 GET × 3 keys | 15s (`maxVUs=150`, `timeout=3s`) | 862 | 277 / 582 | **67.5%** | 2,142 | 2,999.19 | 3,011.00 | 3,068.04 | **99** | `http_req_failed: rate<0.02`, `p(95)<50` |
+| 2. `redirect_warm.js` @ 200 RPS (rep 2) | `setup()` 1 GET × 3 keys | 15s (`maxVUs=150`, `timeout=3s`) | 1,958 | 1,613 / 342 | **17.5%** | 1,046 | 649.14 | 3,001.40 | 3,006.76 | **99** | `http_req_failed: rate<0.02`, `p(95)<50` |
+| 3. `redirect_warm.js` @ 200 RPS (rep 3) | `setup()` 1 GET × 3 keys | 15s (`maxVUs=150`, `timeout=3s`) | 1,357 | 815 / 539 | **39.7%** | 1,647 | 1,842.55 | 3,058.67 | 3,159.88 | **99** | `http_req_failed: rate<0.02`, `p(95)<50` |
+| 4. `k6_in_network_repeatability.js` @ 100 RPS (rep 1) | 15s discarded warm-up | 60s (`maxVUs=1000`) | 1,773 | 189 / 1,584 | **68.6%** | 4,360 | 1,144.86 | 9,583.44 | 12,601.99 | **99** | `http_req_failed: rate<0.01` |
+| 5. `k6_in_network_repeatability.js` @ 100 RPS (rep 2) | 15s discarded warm-up | 60s (`maxVUs=1000`) | 5,412 | 4,934 / 478 | **20.2%** | 1,129 | 88.51 | 3,834.86 | 4,982.29 | **99** | `http_req_failed: rate<0.01` |
+| 6. `k6_in_network_repeatability.js` @ 100 RPS (rep 3) | 15s discarded warm-up | 60s (`maxVUs=1000`) | 6,001 | 6,001 / 0 | 0.0% | 0 | 8.84 | 81.34 | 224.28 | 0 | *(none)* |
+| 7. `k6_in_network_repeatability.js` @ 200 RPS (rep 1) | 15s discarded warm-up | 60s (`maxVUs=1000`) | 12,001 | 12,001 / 0 | 0.0% | 0 | 5.40 | 64.85 | 157.37 | 0 | *(none)* |
+| 8. `k6_in_network_repeatability.js` @ 200 RPS (rep 2) | 15s discarded warm-up | 60s (`maxVUs=1000`) | 12,001 | 12,001 / 0 | 0.0% | 0 | 2.40 | 14.18 | 42.16 | 0 | *(none)* |
+| 9. `k6_in_network_repeatability.js` @ 200 RPS (rep 3) | 15s discarded warm-up | 60s (`maxVUs=1000`) | 12,001 | 12,001 / 0 | 0.0% | 0 | 3.21 | 60.61 | 277.18 | 0 | *(none)* |
 
 ### What is Real vs. Simplified
 
@@ -636,7 +638,7 @@ This system is engineered to showcase core Data Science and Infrastructure patte
 | **Deduplication Store** | Redis `SET NX` (24h TTL) + PostgreSQL `processed_events` table constraint | Distributed Bloom filters + distributed RocksDB / Redis cluster dedup window |
 | **Database Tier** | Single-instance PostgreSQL with Flyway versioned migrations | Multi-region active-passive or distributed relational database (CockroachDB / AWS Aurora PostgreSQL) |
 | **Cache Tier** | Single Redis instance with Resilience4j circuit breaker fallback | Multi-node Redis Cluster with Sentinel failover and cross-zone read replicas |
-| **Cluster Topology & Routing** | Containerized 3-node cluster orchestrated via `docker-compose.yml` (3 app nodes + Nginx static upstream with passive health checks + Redis + Postgres); Nginx OSS uses static upstream definition and passive TCP retry only (`max_fails=1 fail_timeout=5s`, active health probes require Nginx Plus or custom gateway); in-process `TrafficRouter` verified via test suites | Kubernetes ingress / Service Mesh (Envoy / Istio) with automated pod autoscaling and eBPF network routing |
+| **Cluster Topology & Routing** | Containerized 3-node cluster orchestrated via `docker-compose.yml` (3 app nodes + Nginx static upstream with passive health checks + Redis + Postgres); Nginx OSS uses passive TCP retry (`max_fails=2 fail_timeout=5s`, `proxy_connect_timeout=500ms`); in-process `TrafficRouter` is a prototype | Kubernetes ingress / Service Mesh (Envoy / Istio) with automated pod autoscaling and eBPF network routing |
 | **Gateway / Link Routing (MAB)** | In-process Multi-Armed Bandit (`BanditRouter` with Thompson Sampling Beta-Bernoulli + $\epsilon$-Greedy) & EWMA node scoring (`EwmaNodeScorer`) | Distributed Contextual Bandits (LinUCB / Deep RL) with real-time bank gateway telemetry and cross-merchant priors |
 | **Anomaly Detection Model** | Real-time Median + MAD Robust Z-Score ($Z = 0.6745 \times \frac{x - \text{median}}{\text{MAD}}$) with cold-start guard (30 samples) & step-change re-baselining (30 buckets) | Streaming feature stores + distributed Isolation Forest / Seasonal ARIMA / streaming Prophet models |
 | **Traffic Generation** | Deterministic synthetic traffic generators & k6 load suites | Real multi-million consumer traffic across payment redirect gateways |
@@ -662,20 +664,19 @@ This system is engineered to showcase core Data Science and Infrastructure patte
     3. **Inter-Arrival Timing Jitter**: Coefficient of Variation $CV = \frac{\sigma_{\Delta t}}{\mu_{\Delta t}}$. Human traffic follows Poisson arrivals ($CV \ge 0.60$); programmatic machine loops exhibit $CV < 0.15$.
     4. **Max IP Concentration Ratio**: Ratio of dominant IP volume to total traffic window ($\frac{\max c_i}{N}$).
     5. **Robust Z-Score**: Evaluated against historical Median + MAD rolling baselines.
-- **Explainable Anomaly Classifier (`ExplainableAnomalyClassifier`)**:
-  - Replaces opaque black-box ML models with explainable attribution rules:
-    - Distinguishes **Single-IP Bot Bursts** from **Distributed Botnets** from **Legitimate Viral Surges**.
-    - Outputs human-readable audit explanations: e.g. `[CRITICAL] Machine Timing Detected: Inter-arrival CV=0.04 indicates programmatic script loop`.
-- **Measured Synthetic Benchmark Results ([`eval/ANOMALY_DETECTION_REPORT.md`](../eval/ANOMALY_DETECTION_REPORT.md))**:
-  - Tested on 5,000 synthetic requests (4,500 normal Poisson, 250 single-IP bursts, 250 distributed botnets):
-    - **Precision**: **100.00%** (zero false accusations of legitimate users).
-    - **Accuracy**: **92.96%**.
-    - **False Positive Rate (FPR)**: **0.00%**.
-    - **Classification Latency**: **87.36 µs** per evaluation window, verified for hot redirect paths.
+- **Explainable Anomaly Classifier (`ExplainableAnomalyClassifier`) — PROTOTYPE (Not Wired Into Live Traffic)**:
+  - Unit-tested rule-based classifier (`ClickFeatureExtractorTest`: 3, `ExplainableAnomalyClassifierTest`: 4) only reachable via `AnomalyDetector.evaluateWindowMultiDimensional()`, which has **no callers** in `backend/src/main/`.
+  - Outputs human-readable attribution rules distinguishing single-IP bursts, distributed botnets, and legitimate viral surges.
+- **Standalone Synthetic Evaluation ([`eval/ANOMALY_DETECTION_REPORT.md`](eval/ANOMALY_DETECTION_REPORT.md))**:
+  - Node.js rule simulator (`eval/generate_synthetic_traffic.mjs`; does **not** invoke the Java classifier), 4,350 events/seed across 10 held-out seeds (Seeds 6–15; calibrated on Seeds 1–5):
+    - `BOT_BURST`: Precision **99.8 ± 0.5%**, Recall **80.3 ± 3.1%**, F1 **0.890 ± 0.019** (delay `170 ± 12 ms`).
+    - `SCANNER`: Precision **89.1 ± 1.0%**, Recall **100.0 ± 0.0%**, F1 **0.943 ± 0.006** (delay `406 ± 28 ms`).
+    - `NORMAL`: F1 **0.885 ± 0.009**; `LEGIT_SURGE`: F1 **0.857 ± 0.021**.
+    - **Documented Failures:** `SLOW_DRIP_BOTNET` F1 **0.000** and `ADVERSARIAL_EVASIVE` F1 **0.000** (**0% recall**).
 
 ### 5. Self-Healing Systems & Intelligent Traffic Routing
 - **Resilience4j Circuit Breakers**:
-  - `redisCache` breaker monitors Redis response times and failures (50% failure rate threshold over 10 calls, 200ms slow call threshold).
+  - `redisCache` breaker monitors Redis response times and failures (`failureRateThreshold=50%`, `slowCallRateThreshold=70%`, `slowCallDurationThreshold=600ms`, `slidingWindowSize=30`, `minimumNumberOfCalls=20`, `waitDurationInOpenState=5s`).
   - When Redis slows or fails, the breaker trips to `OPEN` and immediately fails fast to PostgreSQL fallback without stalling incoming servlet threads.
   - Automatically heals back to `CLOSED` after probing in `HALF_OPEN`.
 - **Intelligent Traffic Routing & Load Balancing (`TrafficRouter`)**:
@@ -688,28 +689,27 @@ This system is engineered to showcase core Data Science and Infrastructure patte
     - 2 consecutive failures: $0\%$ (quarantined to probe-only).
   - **Slow-Start Warm-up Ramp**: Solves the **Cold JVM Problem** (cold JIT compiler, empty local caches, unprimed pools). When an unhealthy node recovers, sending 100% traffic immediately triggers CPU spikes and immediate re-tripping into failure. Recovered nodes enter a slow-start ramp:
     $$\text{Stage 1: } 10\% \longrightarrow \text{Stage 2: } 25\% \longrightarrow \text{Stage 3: } 50\% \longrightarrow \text{Stage 4: } 100\%$$
-- **Multi-Armed Bandit Routing (`BanditRouter`) for Multi-Destination A/B Link Optimization**:
-  - Designed for dynamic conversion rate optimization across 2–5 destination landing page variants (e.g. promotional landing variants V1, V2, V3).
-  - **Thompson Sampling (Bayesian Beta-Bernoulli)**: Maintains Beta posterior $\text{Beta}(\alpha_i, \beta_i)$ per destination variant ($\alpha = 1 + \text{conversions}$, $\beta = 1 + \text{bounces}$). Samples $\theta_i \sim \text{Beta}(\alpha_i, \beta_i)$ in pure Java/JS using Marsaglia & Tsang Gamma variates, selecting $\arg\max_i \theta_i$. Achieves optimal $O(\log T)$ logarithmic regret.
-  - **Epsilon-Greedy**: Configurable exploration ($\epsilon$, e.g. 10%) with greedy exploitation.
-  - **Empirical Simulation Results (2,000 Visitors in [`eval/BANDIT_REPORT.md`](eval/BANDIT_REPORT.md))**:
-    - **Thompson Sampling**: **93.4%** optimal variant allocation, **83.0%** conversion rate, **23.4** cumulative regret.
-    - **Epsilon-Greedy ($\epsilon=0.10$)**: **92.2%** optimal variant allocation, **81.4%** conversion rate, **38.6** cumulative regret.
-    - **Uniform Random (Baseline)**: **34.4%** optimal variant allocation, **69.2%** conversion rate, **322.2** cumulative regret.
-- **Multi-Node Cluster Deployment & Verified Failover**:
-  - **Cluster Architecture**: Orchestrated via [`docker-compose.yml`](docker-compose.yml) running 3 app replicas (ports: `8081, 8082, 8083`, distinct Snowflake worker IDs: `1, 2, 3`), single-instance Redis, single-instance Postgres, and Nginx acting as a **static upstream reverse proxy with passive health checks** ([`router/nginx.conf`](router/nginx.conf)).
-  - **Passive Health Checking**: Operating under Nginx OSS with passive TCP error detection (`max_fails=1 fail_timeout=5s`) and upstream retry (`proxy_next_upstream error timeout http_500 http_502 http_503 http_504`, `proxy_connect_timeout 150ms`).
-  - **Multi-Run Failover Verification**: Codified in [`bench/failover_multi_runner.mjs`](bench/failover_multi_runner.mjs). Verified across 5 consecutive runs with node rotation (`node-1` → `node-2` → `node-3` → `node-1` → `node-2`) under 15 VUs load, achieving **0.00% error rate** across 15,000+ requests under both 2s and 5s client timeouts.
-  - **Snowflake Worker ID Uniqueness**: 10,000+ IDs verified across all 3 containers with zero collisions and verified Base62 worker bitfields via [`bench/test_cluster_snowflake.mjs`](bench/test_cluster_snowflake.mjs).
+- **Multi-Armed Bandit Routing (`BanditRouter`) — PROTOTYPE (Not Wired Into Live Traffic)**:
+  - Standalone prototype exposing only read-only `GET /api/system/routing/bandit*` endpoints; nothing in `backend/src/main/` calls `registerDestination()`, `selectDestination()`, or `recordConversion()`. Unit tested (`BanditRouterTest`: 5).
+  - **Thompson Sampling (Bayesian Beta-Bernoulli)**: Maintains Beta posterior $\text{Beta}(\alpha_i, \beta_i)$ per variant using Marsaglia & Tsang Gamma variates.
+  - **Standalone 50-Seed Monte Carlo Simulation (2,000 trials/seed in [`eval/BANDIT_REPORT.md`](eval/BANDIT_REPORT.md); JS simulator does not call Java `BanditRouter`)**:
+    - **Thompson Sampling**: **96.95 ± 2.1%** optimal variant allocation, **84.62 ± 0.69%** conversion rate, **11.7 ± 6.94** cumulative regret.
+    - **Epsilon-Greedy ($\epsilon=0.10$)**: **91.01 ± 5.29%** optimal variant allocation, **82.96 ± 1.31%** conversion rate, **40.99 ± 16.42** cumulative regret.
+    - **Uniform Random (Baseline)**: **33.31 ± 1.12%** optimal variant allocation, **68.72 ± 0.98%** conversion rate, **332.81 ± 6.61** cumulative regret (**96.5% lower regret in simulation**).
+- **Multi-Node Cluster Setup (Docker Compose)**:
+  - **Cluster Architecture**: Orchestrated via [`docker-compose.yml`](docker-compose.yml) running 3 app replicas (ports: `8081, 8082, 8083`, distinct Snowflake worker IDs: `1, 2, 3`, required `JWT_SECRET`), Redis, Postgres, and Nginx reverse proxy ([`router/nginx.conf`](router/nginx.conf)).
+  - **Passive Health Checking**: Nginx OSS passive TCP error detection (`max_fails=2 fail_timeout=5s`) and upstream retry (`proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 http_504`, `proxy_connect_timeout=500ms`).
+  - **Retired Mock Failover Numbers**: Earlier "0.00% error rate across 15,000+ / 66,579 failover requests" targeted the retired Node.js mock on port `8089` (see [`INCIDENTS.md`](INCIDENTS.md#L153) and [`RETIRED_MANIFEST.md`](bench/results/retired/RETIRED_MANIFEST.md)).
+  - **Snowflake Worker ID Uniqueness**: 56,000 IDs across 16 concurrent threads in Java (`SnowflakeIdGeneratorTest`: 0 collisions) and 10,000 IDs in an in-process 3-node JS simulation (`docs/evidence/node_snowflake_cluster.txt`: 0 collisions).
 - **Architecture Boundary: Ingress Routing vs Experimental In-Process Routing**:
-  - In production cluster deployments, ingress reverse proxying and traffic distribution across nodes is handled statically by Nginx / AWS ALB.
-  - The in-process [`TrafficRouter.java`](file:///d:/URL%20Shortener%20with%20Click%20Analytics/backend/src/main/java/com/urlshortener/routing/TrafficRouter.java) and [`EwmaNodeScorer.java`](file:///d:/URL%20Shortener%20with%20Click%20Analytics/backend/src/main/java/com/urlshortener/routing/EwmaNodeScorer.java) operate as algorithmic prototypes for client-side adaptive load balancing and dashboard telemetry (documented in [`docs/experiments/EWMA_NODE_SCORING.md`](docs/experiments/EWMA_NODE_SCORING.md)).
+  - In Compose deployments, ingress reverse proxying is handled statically by Nginx.
+  - The in-process [`TrafficRouter.java`](backend/src/main/java/com/urlshortener/routing/TrafficRouter.java) and [`EwmaNodeScorer.java`](backend/src/main/java/com/urlshortener/routing/EwmaNodeScorer.java) are prototypes for client-side adaptive load balancing (documented in [`docs/experiments/EWMA_NODE_SCORING.md`](docs/experiments/EWMA_NODE_SCORING.md)).
 
 ### 6. The Systems Tradeoff: Eventual vs Strong Consistency (Interview Story)
 > **Key Architecture Interview Discussion Point:**
 >
 > In this URL shortener analytics pipeline, we deliberately chose **Eventual Consistency over Strong Consistency**:
-> - **The Decision**: Redirect availability and sub-millisecond response latency (< 1ms) are mission-critical. A user clicking a link must never wait for database writes, geolocation lookups, or analytical rollups. If click counts take 2 seconds to reflect on the analytics dashboard, user experience is unaffected.
+> - **The Decision**: Redirect availability and low response latency are mission-critical. A user clicking a link must never wait for database writes, geolocation lookups, or analytical rollups. If click counts take 2 seconds to reflect on the analytics dashboard, user experience is unaffected.
 > - **Contrast with Payments Engineering**: In a payments transaction pipeline (e.g. Juspay / UPI ledger), the exact opposite tradeoff is mandatory: **Consistency over Availability (CP)**. Account balances, double-spend prevention, and state transitions require strict serializability, distributed locks, and synchronous idempotency keys. Sacrificing consistency in payments causes financial loss; sacrificing immediate consistency in click tracking yields a 100x throughput boost.
 >
 > Being able to justify and defend both ends of the CAP theorem based on domain requirements is a hallmark of senior infrastructure engineering.
@@ -719,7 +719,7 @@ The four induced failure scenarios are formally documented in [`INCIDENTS.md`](.
 1. **INC-001**: Redis Cache Latency Spike & Circuit Breaker Trip (DB Fallback < 5ms).
 2. **INC-002**: Queue Consumer Death & Backlog Drain (Zero event loss on restart).
 3. **INC-003**: Coordinated Bot Velocity Attack (Quarantined to audit log).
-4. **INC-004**: Multi-Node Failover & Connect Timeout Tuning (Zero errors across 66,000+ requests).
+4. **INC-004**: Multi-Node Failover & Connect Timeout Tuning (initial 19 timeouts on live cluster; 66,579-request 0%-error rerun targeted retired port `8089` mock — see [`INCIDENTS.md`](INCIDENTS.md#L150-L155)).
 
 ---
 
@@ -731,7 +731,7 @@ All performance benchmarks are executed via k6 open-loop constant arrival rates 
   - The cold PostgreSQL path hits its **capacity knee at 100 – 200 RPS** as the 10-connection pool per node saturates under concurrent acquisition queuing `[MEASURED: bench/results/cold_saturation_raw.json]`.
   - The warm Redis cache path hits its **capacity knee at 150 – 200 RPS** (last completely clean rate: 150 RPS with p99 11.24 ms, 0 drops; first dirty rate: 200 RPS with p99 stretching to 50.93 ms and transient Lettuce timeouts) `[MEASURED: bench/results/repeatability_summary.json]`.
   - In-network container-to-container connection overhead is sub-millisecond: `http_req_blocked` median is **0.009 ms** (p95: **0.028 ms**) and `http_req_connecting` median is **0.000 ms** (p95: **0.000 ms**) `[MEASURED: bench/results/rep_100rps_run_1.json]`. (The earlier "~14 ms DNS + ~15 ms connect" was an artifact of Windows Docker Desktop host port-forwarding and is not present in-network).
-  - The warm Redis cache hit path provides sub-millisecond in-memory lookups, protecting the database connection pool `[MEASURED: bench/results/raw_run_1.json .. raw_run_5.json]`.
+  - **Do not claim stable 100 or 200 RPS**: the 2026-12-30 live reruns above had 5 of 9 runs fail thresholds (including early 100 RPS runs) with root cause **`UNCONFIRMED`**.
   - Previous claims regarding mock-based runs (cold 1.03x, breaker 1.62/9.3 ms, 876 RPS clean saturation, 66,000 failover requests) targeted a local test-harness mock on port 8089 and are formally RETIRED in [`bench/results/retired/RETIRED_MANIFEST.md`](./bench/results/retired/RETIRED_MANIFEST.md).
 - **Anomaly Detection & Click Attribution Disclosure**:
   - **19.7% of bot-burst windows** (165 / 836) and **100% of slow-drip and adversarial windows** were counted as real clicks.
@@ -744,7 +744,7 @@ All performance benchmarks are executed via k6 open-loop constant arrival rates 
 
 | Component / Path | Production Real Architecture (`app-1..3`) | Simplified / Mock Test-Harness Implementation | Design Tradeoffs & Operational Boundaries |
 | :--- | :--- | :--- | :--- |
-| **Ingress & Routing** | 3-node containerized Spring cluster behind Nginx proxy with passive health checks (`max_fails=1 fail_timeout=5s`) | Standalone Node.js mock (`bench_server.mjs`) on port 8089 returning synthetic 302s | Mock achieves ~5ms latency with zero framework overhead; Real stack incurs 13-filter Spring Security chain, Lettuce Redis I/O, and Tomcat NIO thread scheduling. |
+| **Ingress & Routing** | 3-node containerized Spring cluster behind Nginx proxy with passive health checks (`max_fails=2 fail_timeout=5s`, `proxy_connect_timeout=500ms`) | Standalone Node.js mock (`bench_server.mjs`) on port 8089 returning synthetic 302s (retired) | Mock had zero framework overhead; real stack runs Spring Security filter chain, Lettuce Redis I/O, and Tomcat NIO threads. |
 | **Rate Limiting & Abuse Prevention** | `RateLimitingService`: Token bucket rate limiter applied strictly to `POST /api/shorten` (60 req/min). The redirect endpoint `GET /{shortCode}` has **no per-IP rate limit** to preserve throughput. | N/A | Preserves high-throughput non-blocking redirect lookups without thread synchronization or lock contention on client IP keys; abuse is flagged asynchronously downstream by `ClickAnomalyService`. |
 | **Click Buffer (Publisher Channel)** | `RedisStreamClickChannel`: In-memory `ArrayBlockingQueue(10,000)` buffer in front of 4-worker `ThreadPoolExecutor` calling Redis `XADD` with `MAXLEN ~ 50,000` capping. | `InMemoryClickEventChannel`: Direct in-memory `LinkedBlockingQueue` drained synchronously. | **Size**: 10,000 events (`app.queue.publisher-buffer-capacity`).<br>**Overflow Policy**: Non-blocking drop. Caller thread never stalls; `droppedCount` incremented.<br>**Drop Metric**: Exposed via `getDroppedCount()`.<br>**Crash Loss Window**: In-flight heap buffer events (max 10,000) lost on ungraceful JVM kill; flush latency <2ms under normal operation `[DERIVED: thread pool offer ~5us + Redis XADD RTT 0.25-0.5ms < 2ms drain time; under 200 RPS saturation, queue backlog elevates drain latency]`. |
 | **Redirect Execution Path** | Pure non-blocking O(1) path. No `@Async` annotations or `ThreadPoolExecutor.AbortPolicy` reachable. | N/A | Guarantees zero thread starvation or rejection exceptions propagating to redirect HTTP caller. |

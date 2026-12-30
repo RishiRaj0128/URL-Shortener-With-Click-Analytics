@@ -70,7 +70,7 @@ public class JwtConfiguration {
     String lower = secret.trim().toLowerCase(Locale.ROOT);
     if (PROHIBITED_DEFAULT_SECRETS.contains(lower)) {
       throw new IllegalStateException(
-          "Insecure JWT secret rejected! Prohibited trivial key: '" + secret + "'. Please configure a secure, high-entropy 256-bit key."
+          "Insecure JWT secret rejected! Prohibited trivial key configured. Please set a secure, high-entropy 256-bit JWT_SECRET."
       );
     }
 

@@ -97,7 +97,7 @@ class ClusterIntegrationTest {
             registry.add("spring.cache.type", () -> "simple");
             registry.add("app.queue.impl", () -> "memory");
         }
-        registry.add("jwt.secret", () -> "very-secure-jwt-secret-key-that-is-at-least-256-bits-long-for-testing-cluster-suite");
+        registry.add("app.jwt.secret", () -> "very-secure-jwt-secret-key-that-is-at-least-256-bits-long-for-testing-cluster-suite");
         registry.add("app.security.ip-salt", () -> "cluster-integration-test-ip-salt-at-least-32-chars");
         registry.add("app.base-url", () -> "http://localhost:8080");
     }
@@ -111,16 +111,20 @@ class ClusterIntegrationTest {
     private UrlRepository urlRepository;
 
     @Autowired
+    private com.urlshortener.service.UrlShorteningService urlShorteningService;
+
+    @Autowired
     private ObjectMapper objectMapper;
 
     private String jwtToken;
+    private String testEmail;
 
     @BeforeEach
     void setUp() throws Exception {
         mockMvc = webAppContextSetup(webApplicationContext).build();
 
         if (jwtToken == null) {
-            String testEmail = "cluster_" + System.currentTimeMillis() + "@example.com";
+            testEmail = "cluster_" + System.currentTimeMillis() + "@example.com";
             AuthRequest signupRequest = new AuthRequest(testEmail, "password123");
 
             MvcResult result = mockMvc.perform(post("/api/auth/signup")
@@ -203,13 +207,10 @@ class ClusterIntegrationTest {
         mockMvc.perform(get("/" + shortCode))
                 .andExpect(status().isFound());
 
-        // Soft delete the URL via repository
+        // Soft delete via service so Redis @CacheEvict executes on the real code path
         Optional<Url> urlOpt = urlRepository.findByShortCode(shortCode);
         assertTrue(urlOpt.isPresent());
-        Url url = urlOpt.get();
-        url.setDeleted(true);
-        url.setDeletedAt(LocalDateTime.now());
-        urlRepository.save(url);
+        urlShorteningService.deleteUrl(shortCode, testEmail);
 
         // Next redirect must return 410 GONE
         mockMvc.perform(get("/" + shortCode))

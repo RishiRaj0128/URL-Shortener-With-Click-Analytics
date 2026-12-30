@@ -1,10 +1,10 @@
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 
-function runCmd(cmd) {
+function runCmd(file, args) {
   try {
-    return execSync(cmd, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
+    return execFileSync(file, args, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
   } catch (err) {
     return (err.stdout || '') + '\n' + (err.stderr || '');
   }
@@ -22,8 +22,8 @@ function parseGcLogs(logs) {
 }
 
 function getHikariMetrics() {
-  const active = parseFloat(runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/actuator/metrics/hikaricp.connections.active').match(/"value":\s*(\d+(\.\d+)?)/)?.[1] || '0');
-  const pending = parseFloat(runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/actuator/metrics/hikaricp.connections.pending').match(/"value":\s*(\d+(\.\d+)?)/)?.[1] || '0');
+  const active = parseFloat(runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/actuator/metrics/hikaricp.connections.active']).match(/"value":\s*(\d+(\.\d+)?)/)?.[1] || '0');
+  const pending = parseFloat(runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/actuator/metrics/hikaricp.connections.pending']).match(/"value":\s*(\d+(\.\d+)?)/)?.[1] || '0');
   return { active, pending };
 }
 
@@ -43,7 +43,7 @@ async function main() {
   console.log('Checking app-1 health...');
   let healthy = false;
   for (let i = 0; i < 30; i++) {
-    const health = runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/actuator/health');
+    const health = runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/actuator/health']);
     if (health.includes('"status":"UP"')) {
       console.log('app-1 is UP!');
       healthy = true;
@@ -59,23 +59,34 @@ async function main() {
   }
 
   // Warmup curl
-  runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/bench_warm_1');
+  runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/bench_warm_1']);
 
   console.log('Recording baselines...');
-  const logsBefore = runCmd('docker logs urlshortener-node-1');
-  const promBefore = runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/actuator/prometheus');
+  const logsBefore = runCmd('docker', ['logs', 'urlshortener-node-1']);
+  const promBefore = runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/actuator/prometheus']);
 
   const outputFile = '/workspace/bench/results/discrim_d_raw.json';
   const hostOutputFile = path.resolve('bench/results/discrim_d_raw.json');
 
-  const k6Cmd = `docker run --rm --network urlshortenerwithclickanalytics_default -v "${process.cwd()}:/workspace" -w /workspace -e RATE=200 -e PRE_ALLOCATED_VUS=100 -e MAX_VUS=1000 -e OUTPUT_FILE=${outputFile} grafana/k6:latest run bench/k6_in_network_repeatability.js`;
+  const k6Args = [
+    'run', '--rm',
+    '--network', 'urlshortenerwithclickanalytics_default',
+    '-v', `${process.cwd()}:/workspace`,
+    '-w', '/workspace',
+    '-e', 'RATE=200',
+    '-e', 'PRE_ALLOCATED_VUS=100',
+    '-e', 'MAX_VUS=1000',
+    '-e', `OUTPUT_FILE=${outputFile}`,
+    'grafana/k6:latest',
+    'run', 'bench/k6_in_network_repeatability.js',
+  ];
 
   console.log('Running k6 condition (d) at 200 RPS...');
-  runCmd(k6Cmd);
+  runCmd('docker', k6Args);
 
-  const logsAfter = runCmd('docker logs urlshortener-node-1');
+  const logsAfter = runCmd('docker', ['logs', 'urlshortener-node-1']);
   const newLogs = logsAfter.substring(logsBefore.length);
-  const promAfter = runCmd('docker run --rm --network urlshortenerwithclickanalytics_default curlimages/curl:latest -s http://app-1:8081/actuator/prometheus');
+  const promAfter = runCmd('docker', ['run', '--rm', '--network', 'urlshortenerwithclickanalytics_default', 'curlimages/curl:latest', '-s', 'http://app-1:8081/actuator/prometheus']);
 
   const longestGcPause = parseGcLogs(newLogs);
   const timeoutMatches = newLogs.match(/Redis command timed out/g) || [];

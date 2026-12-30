@@ -49,6 +49,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
     "spring.flyway.enabled=false",
     "spring.cache.type=simple",
     "app.queue.impl=memory",
+    "app.jwt.secret=test-only-jwt-secret-key-at-least-32-bytes-long-not-for-prod",
     "logging.level.com.urlshortener=DEBUG"
 })
 class UrlShortenerIntegrationTest {

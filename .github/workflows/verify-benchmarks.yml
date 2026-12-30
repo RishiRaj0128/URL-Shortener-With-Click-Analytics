@@ -22,13 +22,13 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '25'
           cache: 'maven'
 
       - name: Run Backend Tests (Unit + Integration + Durability)
         working-directory: backend
         run: |
-          mvn clean test
+          mvn clean verify --batch-mode
 
       - name: Verify Table Marker & No Manual Edits
         run: |

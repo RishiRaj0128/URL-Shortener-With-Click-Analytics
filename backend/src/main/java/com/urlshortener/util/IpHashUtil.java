@@ -36,8 +36,12 @@ public class IpHashUtil {
 
     @Autowired
     public IpHashUtil(
-            @Value("${app.security.ip-hash-secret:${app.jwt.secret:urlshortener-ip-hmac-secret-min-256-bits-entropy-key!}}") String secret,
+            @Value("${app.security.ip-hash-secret:${app.jwt.secret}}") String secret,
             @Value("${app.security.ip-hash-salt:salt-2026-v1}") String salt) {
+        if (secret == null || secret.isBlank()) {
+            throw new IllegalStateException(
+                "IP hash secret must not be blank. Configure app.security.ip-hash-secret or JWT_SECRET.");
+        }
         setSecretAndSalt(secret, salt);
     }
 

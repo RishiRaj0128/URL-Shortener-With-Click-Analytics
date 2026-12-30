@@ -49,11 +49,6 @@ spring:
     redis:
       time-to-live: 3600000  # 1 hour default TTL (milliseconds)
 
-  security:
-    user:
-      name: admin
-      password: admin
-
 server:
   port: ${SERVER_PORT:8080}
   servlet:
@@ -77,7 +72,7 @@ logging:
 app:
   base-url: ${APP_BASE_URL:http://localhost:8080}
   jwt:
-    secret: ${JWT_SECRET:4a8b1c7d2e3f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b}
+    secret: ${JWT_SECRET}
     expiration: 86400000  # 24 hours in milliseconds
   redis:
     cache-timeout-ms: ${REDIS_CACHE_TIMEOUT_MS:150}

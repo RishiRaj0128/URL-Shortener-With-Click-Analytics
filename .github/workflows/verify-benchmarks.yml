@@ -30,6 +30,10 @@ jobs:
         run: |
           mvn clean verify --batch-mode
 
+      - name: Pull Required Saturation Benchmark Archives (Git LFS)
+        run: |
+          git lfs pull --include="bench/results/cold_saturation_raw.json.gz,bench/results/warm_saturation_raw.json.gz" --exclude=""
+
       - name: Verify Table Marker & No Manual Edits
         run: |
           node bench/run_and_generate_all_benchmarks.mjs --verify-only

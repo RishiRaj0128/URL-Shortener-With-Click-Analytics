@@ -210,19 +210,72 @@ export function generateHashManifest() {
   fs.writeFileSync(path.join(resultsDir, 'hash_manifest.json'), JSON.stringify(manifest, null, 2));
   return manifest;
 }
-export function parseStagesFromRaw(rawJsonPath, stages) {
-  let filePath = rawJsonPath;
-  if (!fs.existsSync(filePath) && fs.existsSync(filePath + '.gz')) {
-    filePath = filePath + '.gz';
-  }
-  if (!fs.existsSync(filePath)) return [];
+const LFS_POINTER_PREFIX = 'version https://git-lfs.github.com/spec/v1';
 
-  let content;
-  if (filePath.endsWith('.gz')) {
-    content = zlib.gunzipSync(fs.readFileSync(filePath)).toString('utf8');
-  } else {
-    content = fs.readFileSync(filePath, 'utf8');
+export function parseLfsPointer(text) {
+  const normalized = text.replace(/\r\n/g, '\n').trim();
+  if (!normalized.startsWith(LFS_POINTER_PREFIX)) return null;
+  const oidMatch = normalized.match(/^oid sha256:([0-9a-f]{64})$/m);
+  const sizeMatch = normalized.match(/^size (\d+)$/m);
+  if (!oidMatch || !sizeMatch) {
+    throw new Error(`Invalid Git LFS pointer format in ${normalized.split('\n')[0]}`);
   }
+  return { oid: oidMatch[1], size: Number(sizeMatch[1]) };
+}
+
+export function loadRawJsonContent(rawJsonPath) {
+  const gzPath = rawJsonPath.endsWith('.gz') ? rawJsonPath : rawJsonPath + '.gz';
+  const jsonExists = fs.existsSync(rawJsonPath);
+  const gzExists = fs.existsSync(gzPath);
+
+  if (!jsonExists && !gzExists) {
+    throw new Error(`Required raw benchmark file missing: neither ${rawJsonPath} nor ${gzPath} exists.`);
+  }
+
+  let pointer = null;
+  if (jsonExists) {
+    const stat = fs.statSync(rawJsonPath);
+    if (stat.size <= 1024) {
+      pointer = parseLfsPointer(fs.readFileSync(rawJsonPath, 'utf8'));
+    }
+    if (!pointer) {
+      return fs.readFileSync(rawJsonPath, 'utf8');
+    }
+  } else {
+    throw new Error(`Required LFS pointer / raw file missing: ${rawJsonPath} (cannot verify ${gzPath} without pointer).`);
+  }
+
+  if (!gzExists) {
+    throw new Error(
+      `Raw file ${rawJsonPath} is an unpulled Git LFS pointer (oid sha256:${pointer.oid}, size ${pointer.size}) and ${gzPath} is missing.`
+    );
+  }
+
+  const gzBuf = fs.readFileSync(gzPath);
+  if (gzBuf.length <= 1024 && parseLfsPointer(gzBuf.toString('utf8'))) {
+    throw new Error(`Compressed benchmark file ${gzPath} is an unpulled Git LFS pointer.`);
+  }
+
+  const rawBuf = zlib.gunzipSync(gzBuf);
+  const actualSize = rawBuf.length;
+  const actualSha256 = crypto.createHash('sha256').update(rawBuf).digest('hex');
+
+  if (actualSize !== pointer.size) {
+    throw new Error(
+      `Size mismatch for ${gzPath} vs LFS pointer ${rawJsonPath}: expected ${pointer.size} bytes, got ${actualSize} bytes.`
+    );
+  }
+  if (actualSha256 !== pointer.oid) {
+    throw new Error(
+      `SHA-256 mismatch for ${gzPath} vs LFS pointer ${rawJsonPath}: expected ${pointer.oid}, got ${actualSha256}.`
+    );
+  }
+
+  return rawBuf.toString('utf8');
+}
+
+export function parseStagesFromRaw(rawJsonPath, stages) {
+  const content = loadRawJsonContent(rawJsonPath);
 
   const lines = content.split('\n');
   const durationPoints = [];
@@ -245,11 +298,13 @@ export function parseStagesFromRaw(rawJsonPath, stages) {
       }
     } catch (e) {}
   }
-  if (!durationPoints.length) return [];
+  if (!durationPoints.length) {
+    throw new Error(`No http_req_duration points parsed from ${rawJsonPath}; refusing to produce an empty table.`);
+  }
   durationPoints.sort((a, b) => a.time - b.time);
   const t0 = durationPoints[0].time;
 
-  return stages.map(s => {
+  const stageResults = stages.map(s => {
     const pts = durationPoints.filter(p => (p.time - t0) >= s.min && (p.time - t0) < s.max).map(p => p.val).sort((a, b) => a - b);
     const fls = failedPoints.filter(p => (p.time - t0) >= s.min && (p.time - t0) < s.max);
     const drp = droppedPoints.filter(p => (p.time - t0) >= s.min && (p.time - t0) < s.max);
@@ -274,6 +329,12 @@ export function parseStagesFromRaw(rawJsonPath, stages) {
       regime: s.regime
     };
   });
+
+  if (stageResults.length === 0 || stageResults.every(s => s.count === 0)) {
+    throw new Error(`No benchmark stages populated from ${rawJsonPath}; refusing to produce an empty table.`);
+  }
+
+  return stageResults;
 }
 
 export function compressLargeRawFiles() {
@@ -807,7 +868,10 @@ async function main() {
   }
 }
 
-main().catch(err => {
-  console.error('Benchmark execution failed:', err);
-  process.exit(1);
-});
+const isDirectExecution = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
+if (isDirectExecution) {
+  main().catch(err => {
+    console.error('Benchmark execution failed:', err);
+    process.exit(1);
+  });
+}
